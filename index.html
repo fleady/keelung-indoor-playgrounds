@@ -1,0 +1,4236 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>基隆市 7 區公辦室內兒童樂園｜時段快查與行前總表</title>
+  <style>
+    :root {
+      /* === 1. 背景與表面階層 (Surfaces) === */
+      --bg-canvas: #FAF8F5;
+      --bg-surface: #FFFFFF;
+      --bg-surface-sub: #F3EFE8;
+      --bg-surface-hover: #EDE7DD;
+      --bg-sticky-bar: rgba(250, 248, 245, 0.94);
+
+      /* === 2. 文字階層 (Typography Colors) === */
+      --text-primary: #2D2622;
+      --text-secondary: #5C524B;
+      --text-muted: #82766D;
+      --text-inverse: #FAF8F5;
+
+      /* === 3. 邊框與分隔線 (Borders & Dividers) === */
+      --border-subtle: #EAE3D8;
+      --border-strong: #D4C9B8;
+      --border-focus: #5B7A67;
+
+      /* === 4. 自然大地品牌色 (Earth Palette) === */
+      --earth-sage: #5B7A67;
+      --earth-sage-hover: #496554;
+      --earth-sage-tint: #EBF2ED;
+
+      --earth-terracotta: #B86B52;
+      --earth-terracotta-tint: #F8EDE8;
+
+      --earth-sand: #A88454;
+      --earth-sand-tint: #F7F1E5;
+
+      /* === 5. 語意化狀態色 (Semantic Status Tokens) === */
+      --status-open-bg: #EBF2ED;
+      --status-open-text: #355442;
+      --status-open-border: #C3D8CA;
+
+      --status-clean-bg: #F7F1E5;
+      --status-clean-text: #7A5B32;
+      --status-clean-border: #E5D4B7;
+
+      --status-closed-bg: #F2ECEA;
+      --status-closed-text: #735752;
+      --status-closed-border: #DFCECA;
+
+      --status-neutral-bg: #F3EFE8;
+      --status-neutral-text: #5C524B;
+      --status-neutral-border: #E2D9CB;
+
+      /* === 6. 字體系統 (System Font Stack) === */
+      --font-sans: "PingFang TC", "Hiragino Sans CNS", "Microsoft JhengHei", "Noto Sans TC",
+                   -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+
+      /* === 7. 字級與行高 === */
+      --text-xs: 0.75rem;
+      --text-sm: 0.875rem;
+      --text-base: 1rem;
+      --text-lg: 1.125rem;
+      --text-xl: 1.25rem;
+      --text-2xl: 1.625rem;
+      --text-3xl: 2rem;
+
+      /* === 8. 間距、圓角與陰影 === */
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 12px;
+      --space-4: 16px;
+      --space-5: 20px;
+      --space-6: 24px;
+      --space-8: 32px;
+      --space-10: 40px;
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --radius-pill: 9999px;
+
+      --shadow-card: 0 2px 10px rgba(45, 38, 34, 0.04), 0 1px 2px rgba(45, 38, 34, 0.03);
+      --shadow-card-hover: 0 8px 24px rgba(45, 38, 34, 0.07);
+      --shadow-toast: 0 10px 28px rgba(45, 38, 34, 0.18);
+
+      /* === 9. 版面與層級 === */
+      --container-max: 1160px;
+      --touch-min: 44px;
+      --z-sticky: 20;
+      --z-toast: 50;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: var(--text-base);
+      line-height: 1.6;
+      overflow-x: clip;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum" 1;
+      letter-spacing: 0.01em;
+    }
+
+    .icon {
+      display: inline-block;
+      flex-shrink: 0;
+      vertical-align: -0.15em;
+    }
+    .icon-xs { width: 14px; height: 14px; }
+    .icon-sm { width: 16px; height: 16px; }
+    .icon-md { width: 20px; height: 20px; }
+    .icon-xl { width: 44px; height: 44px; }
+
+    .page-shell {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: var(--space-5) var(--space-4) var(--space-10);
+    }
+
+    @media (min-width: 768px) {
+      .page-shell {
+        padding: var(--space-8) var(--space-6) var(--space-10);
+      }
+    }
+
+    /* === 1. Editorial Header === */
+    .site-header {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+      padding-bottom: var(--space-5);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    @media (min-width: 768px) {
+      .site-header {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+      }
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      font-size: var(--text-xs);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--earth-sage);
+      margin-bottom: var(--space-1);
+    }
+
+    .site-title {
+      margin: 0;
+      font-size: var(--text-2xl);
+      line-height: 1.25;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+    }
+
+    @media (min-width: 768px) {
+      .site-title {
+        font-size: var(--text-3xl);
+      }
+    }
+
+    .site-subtitle {
+      margin: var(--space-2) 0 0;
+      font-size: var(--text-sm);
+      color: var(--text-secondary);
+      max-width: 680px;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-2);
+    }
+
+    .live-clock-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      min-height: var(--touch-min);
+      padding: 6px 12px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-pill);
+      font-size: var(--text-sm);
+      color: var(--text-secondary);
+    }
+
+    /* === 2. Summary Strip & Citywide Common Notices === */
+    .overview-section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+      margin-top: var(--space-4);
+      margin-bottom: var(--space-3);
+    }
+
+    .summary-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-2);
+    }
+
+    .summary-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-pill);
+      font-size: var(--text-xs);
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .summary-pill--open {
+      background-color: var(--status-open-bg);
+      border-color: var(--status-open-border);
+      color: var(--status-open-text);
+    }
+
+    .summary-pill--clean {
+      background-color: var(--status-clean-bg);
+      border-color: var(--status-clean-border);
+      color: var(--status-clean-text);
+    }
+
+    .summary-pill--closed {
+      background-color: var(--status-closed-bg);
+      border-color: var(--status-closed-border);
+      color: var(--status-closed-text);
+    }
+
+    .summary-pill--warn {
+      background-color: var(--earth-terracotta-tint);
+      border-color: #E7CEC5;
+      color: #8A4B37;
+    }
+
+    .notices-drawer {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+
+    .notices-summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-2);
+      min-height: var(--touch-min);
+      padding: 10px var(--space-4);
+      font-size: var(--text-sm);
+      font-weight: 700;
+      color: var(--text-primary);
+      cursor: pointer;
+      list-style: none;
+      user-select: none;
+    }
+
+    .notices-summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .notices-summary-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .notices-summary-left .icon {
+      color: var(--earth-terracotta);
+    }
+
+    .notices-summary-hint {
+      font-size: var(--text-xs);
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .notices-summary .chevron {
+      transition: transform 0.2s ease;
+      color: var(--text-secondary);
+    }
+
+    .notices-drawer[open] .notices-summary .chevron {
+      transform: rotate(180deg);
+    }
+
+    .notices-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-2);
+      padding: 0 var(--space-4) var(--space-4);
+      border-top: 1px solid var(--border-subtle);
+      padding-top: var(--space-3);
+    }
+
+    @media (min-width: 640px) {
+      .notices-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 980px) {
+      .notices-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    .notice-card {
+      background-color: var(--bg-surface-sub);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: var(--space-3);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .notice-card--alert {
+      background-color: var(--earth-terracotta-tint);
+      border-color: #E7CEC5;
+    }
+
+    .notice-title {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: var(--text-xs);
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .notice-card--alert .notice-title {
+      color: #8A4B37;
+    }
+
+    .notice-body {
+      margin: 0;
+      font-size: var(--text-xs);
+      line-height: 1.5;
+      color: var(--text-secondary);
+    }
+
+    /* === 3. Sticky Filter Control Bar === */
+    .filter-panel {
+      position: sticky;
+      top: 0;
+      z-index: var(--z-sticky);
+      background-color: var(--bg-sticky-bar);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      padding: var(--space-3) 0;
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .filter-inner {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+
+    .district-group {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    @media (min-width: 640px) {
+      .district-group {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-2);
+      }
+    }
+
+    .filter-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: var(--touch-min);
+      padding: 6px 6px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-surface);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    @media (min-width: 640px) {
+      .filter-pill {
+        min-height: 38px;
+        padding: 6px 14px;
+        font-size: var(--text-sm);
+      }
+    }
+
+    .filter-pill:hover {
+      background-color: var(--bg-surface-hover);
+      color: var(--text-primary);
+    }
+
+    .filter-pill[aria-pressed="true"],
+    .filter-pill.is-active {
+      background-color: var(--earth-sage);
+      border-color: var(--earth-sage);
+      color: var(--text-inverse);
+      font-weight: 600;
+    }
+
+    .filter-controls-row {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+
+    @media (min-width: 860px) {
+      .filter-controls-row {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: var(--space-3);
+      }
+    }
+
+    .day-control-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-2);
+    }
+
+    .segmented-control {
+      display: inline-grid;
+      grid-auto-flow: column;
+      grid-auto-columns: 1fr;
+      padding: 3px;
+      background-color: var(--bg-surface-sub);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      width: 100%;
+    }
+
+    @media (min-width: 480px) {
+      .segmented-control {
+        width: auto;
+      }
+    }
+
+    .segmented-btn {
+      min-height: 38px;
+      padding: 6px 12px;
+      border: none;
+      border-radius: calc(var(--radius-md) - 3px);
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    @media (min-width: 640px) {
+      .segmented-btn {
+        font-size: var(--text-sm);
+      }
+    }
+
+    .segmented-btn[aria-pressed="true"],
+    .segmented-btn.is-active {
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      font-weight: 600;
+      box-shadow: 0 1px 3px rgba(45, 38, 34, 0.08);
+    }
+
+    .closed-day-reminder {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: var(--text-xs);
+      font-weight: 600;
+      color: var(--earth-terracotta);
+    }
+
+    .time-filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .time-filter-group .filter-pill {
+      padding: 6px 11px;
+    }
+
+    .time-input-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: var(--touch-min);
+      padding: 0 10px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      color: var(--text-secondary);
+      font-size: var(--text-sm);
+    }
+
+    @media (min-width: 640px) {
+      .time-input-wrap {
+        min-height: 38px;
+      }
+    }
+
+    .time-input-label {
+      font-size: var(--text-xs);
+      font-weight: 600;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .time-input {
+      border: none;
+      background: transparent;
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: var(--text-base);
+      font-variant-numeric: tabular-nums;
+      outline: none;
+      min-height: 36px;
+      min-width: 96px;
+    }
+
+    .time-clear-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: none;
+      background: var(--bg-surface-sub);
+      color: var(--text-secondary);
+      border-radius: var(--radius-pill);
+      padding: 4px 8px;
+      font-family: inherit;
+      font-size: var(--text-xs);
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .time-clear-btn:hover {
+      background: var(--bg-surface-hover);
+      color: var(--text-primary);
+    }
+
+    .time-clear-btn[hidden] {
+      display: none;
+    }
+
+    .filter-status-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-2);
+      font-size: var(--text-xs);
+      color: var(--text-secondary);
+    }
+
+    .filter-reset-inline {
+      border: none;
+      background: none;
+      padding: 4px 0;
+      font-family: inherit;
+      font-size: var(--text-xs);
+      font-weight: 600;
+      color: var(--earth-sage);
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    .filter-pill:focus-visible,
+    .segmented-btn:focus-visible,
+    .btn:focus-visible,
+    .time-clear-btn:focus-visible,
+    .filter-reset-inline:focus-visible,
+    summary:focus-visible {
+      outline: 2px solid var(--border-focus);
+      outline-offset: 2px;
+    }
+
+    /* === 4. Bento Grid === */
+    .playground-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-4);
+      margin-top: var(--space-5);
+    }
+
+    @media (min-width: 860px) {
+      .playground-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--space-6);
+        margin-top: var(--space-6);
+      }
+    }
+
+    /* === 5. Playground Card === */
+    .playground-card {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: var(--space-4);
+      box-shadow: var(--shadow-card);
+      transition: box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    @media (min-width: 480px) {
+      .playground-card {
+        padding: var(--space-5);
+      }
+    }
+
+    @media (hover: hover) {
+      .playground-card:hover {
+        box-shadow: var(--shadow-card-hover);
+        border-color: var(--border-strong);
+      }
+    }
+
+    /* Layer 0: Photo Carousel */
+    .card-carousel {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .carousel-viewport {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      border-radius: var(--radius-md);
+      background-color: var(--bg-surface-sub);
+      border: 1px solid var(--border-subtle);
+      touch-action: pan-y;
+    }
+
+    .carousel-track {
+      display: flex;
+      width: 100%;
+      height: 100%;
+      transform: translateX(0%);
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+
+    .carousel-slide {
+      flex: 0 0 100%;
+      width: 100%;
+      height: 100%;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .carousel-img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .carousel-counter {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 2;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      background-color: rgba(45, 38, 34, 0.72);
+      color: var(--text-inverse);
+      font-size: var(--text-xs);
+      font-weight: 600;
+      line-height: 1.3;
+      pointer-events: none;
+    }
+
+    .carousel-nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      padding: 0;
+      border-radius: 50%;
+      border: 1px solid rgba(45, 38, 34, 0.14);
+      background-color: rgba(255, 255, 255, 0.9);
+      color: var(--text-primary);
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(45, 38, 34, 0.14);
+      transition: background-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .carousel-nav-btn:hover {
+      background-color: var(--bg-surface);
+    }
+
+    .carousel-nav-btn:active {
+      transform: translateY(-50%) scale(0.95);
+    }
+
+    .carousel-prev {
+      left: 8px;
+    }
+
+    .carousel-next {
+      right: 8px;
+    }
+
+    .carousel-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .carousel-dots {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+    }
+
+    .carousel-dot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 24px;
+      min-height: 24px;
+      padding: 0;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .carousel-dot-pill {
+      display: block;
+      width: 7px;
+      height: 7px;
+      border-radius: var(--radius-pill);
+      background-color: var(--border-strong);
+      transition: width 0.2s ease, background-color 0.2s ease;
+    }
+
+    .carousel-dot.is-active .carousel-dot-pill {
+      width: 18px;
+      background-color: var(--earth-sage);
+    }
+
+    .carousel-caption {
+      margin: 0;
+      font-size: var(--text-xs);
+      color: var(--text-secondary);
+      line-height: 1.45;
+      text-align: center;
+    }
+
+    /* Layer 1: Card Header */
+    .card-header {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-1);
+    }
+
+    .card-badges {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-2);
+      flex-wrap: wrap;
+      margin-bottom: var(--space-1);
+    }
+
+    .badge-cluster {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .district-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      background-color: var(--bg-surface-sub);
+      border-radius: var(--radius-pill);
+      color: var(--text-secondary);
+      font-size: var(--text-xs);
+      font-weight: 600;
+    }
+
+    .special-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      background-color: var(--earth-terracotta-tint);
+      border: 1px solid #E7CEC5;
+      border-radius: var(--radius-pill);
+      color: #8A4B37;
+      font-size: var(--text-xs);
+      font-weight: 600;
+    }
+
+    .partial-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      background-color: var(--status-clean-bg);
+      border: 1px solid var(--status-clean-border);
+      border-radius: var(--radius-pill);
+      color: var(--status-clean-text);
+      font-size: var(--text-xs);
+      font-weight: 600;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      border: 1px solid transparent;
+      font-size: var(--text-xs);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: currentColor;
+      flex-shrink: 0;
+    }
+
+    .status-badge--open {
+      background-color: var(--status-open-bg);
+      color: var(--status-open-text);
+      border-color: var(--status-open-border);
+    }
+
+    .status-badge--clean {
+      background-color: var(--status-clean-bg);
+      color: var(--status-clean-text);
+      border-color: var(--status-clean-border);
+    }
+
+    .status-badge--closed {
+      background-color: var(--status-closed-bg);
+      color: var(--status-closed-text);
+      border-color: var(--status-closed-border);
+    }
+
+    .status-badge--neutral {
+      background-color: var(--status-neutral-bg);
+      color: var(--status-neutral-text);
+      border-color: var(--status-neutral-border);
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: var(--text-xl);
+      line-height: 1.3;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .card-subtitle-note {
+      margin: 0;
+      font-size: var(--text-xs);
+      color: var(--text-muted);
+    }
+
+    .card-address-box {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 10px 12px;
+      background-color: var(--bg-surface-sub);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      font-size: var(--text-sm);
+      color: var(--text-primary);
+      line-height: 1.45;
+    }
+
+    .card-address-box .icon {
+      margin-top: 2px;
+      color: var(--earth-sage);
+    }
+
+    .card-address-label {
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-right: 4px;
+    }
+
+    /* Layer 2: Session Pills */
+    .session-section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+    }
+
+    .session-group-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: var(--text-xs);
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .session-group-label-main {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .session-group-badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      background-color: var(--bg-surface-sub);
+      color: var(--text-muted);
+    }
+
+    .session-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .session-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      background-color: var(--status-neutral-bg);
+      border: 1px solid var(--status-neutral-border);
+      border-radius: var(--radius-sm);
+      color: var(--text-primary);
+      font-size: var(--text-sm);
+      font-weight: 500;
+    }
+
+    .session-pill .pill-tag {
+      font-size: var(--text-xs);
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .session-pill .pill-state {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: var(--radius-pill);
+    }
+
+    .session-pill--active {
+      background-color: var(--status-open-bg);
+      border-color: var(--earth-sage);
+      color: var(--status-open-text);
+      font-weight: 600;
+    }
+
+    .session-pill--active .pill-tag {
+      color: var(--status-open-text);
+    }
+
+    .session-pill--active .pill-state {
+      background-color: var(--earth-sage);
+      color: var(--text-inverse);
+    }
+
+    .session-pill--passed {
+      background-color: var(--status-closed-bg);
+      border-color: var(--status-closed-border);
+      color: var(--text-muted);
+    }
+
+    .session-pill--passed .pill-state {
+      background-color: rgba(115, 87, 82, 0.12);
+      color: var(--status-closed-text);
+    }
+
+    .session-pill--upcoming .pill-state {
+      background-color: var(--bg-surface);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .session-pill--night {
+      border-color: #DFC8B8;
+    }
+
+    .session-group--muted {
+      opacity: 0.72;
+    }
+
+    .session-notes-list {
+      margin: 6px 0 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .session-note-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 5px;
+      font-size: var(--text-xs);
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    .session-note-item .icon {
+      margin-top: 2px;
+      color: var(--earth-terracotta);
+    }
+
+    /* Layer 3: Bento Dual Metrics */
+    .bento-metrics {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-2);
+    }
+
+    @media (min-width: 480px) {
+      .bento-metrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .bento-cell {
+      background-color: var(--bg-surface-sub);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: var(--space-3);
+    }
+
+    .bento-cell--clean {
+      background-color: var(--earth-sand-tint);
+      border-color: var(--status-clean-border);
+    }
+
+    .bento-label {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: var(--text-xs);
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+    }
+
+    .bento-cell--clean .bento-label {
+      color: var(--status-clean-text);
+    }
+
+    .bento-value {
+      font-size: var(--text-sm);
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.4;
+    }
+
+    .bento-hint {
+      margin: 4px 0 0;
+      font-size: var(--text-xs);
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    /* Layer 4: Rules Section */
+    .rules-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .rule-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: var(--text-sm);
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .rule-item .icon {
+      margin-top: 3px;
+      color: var(--earth-terracotta);
+    }
+
+    .rule-item strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .extra-notes-sublist {
+      margin: 4px 0 0;
+      padding-left: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      font-size: var(--text-xs);
+      color: var(--text-secondary);
+    }
+
+    .inline-text-link {
+      color: var(--earth-sage);
+      font-weight: 600;
+      text-decoration: underline;
+    }
+
+    /* Layer 5: Details Drawer */
+    .card-details {
+      background-color: var(--bg-surface-sub);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .details-summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: var(--touch-min);
+      padding: 8px var(--space-3);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--text-primary);
+      cursor: pointer;
+      list-style: none;
+      user-select: none;
+    }
+
+    .details-summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .details-summary .icon {
+      transition: transform 0.2s ease;
+      color: var(--text-secondary);
+    }
+
+    .card-details[open] .details-summary .icon {
+      transform: rotate(180deg);
+    }
+
+    .details-body {
+      padding: 0 var(--space-3) var(--space-3);
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: var(--space-3);
+    }
+
+    .detail-row {
+      display: grid;
+      grid-template-columns: 72px minmax(0, 1fr);
+      gap: var(--space-2);
+      font-size: var(--text-sm);
+      line-height: 1.5;
+    }
+
+    .detail-key {
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .detail-val {
+      color: var(--text-primary);
+      word-break: break-word;
+    }
+
+    /* Layer 6: Card Actions */
+    .card-actions-wrap {
+      margin-top: auto;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+      padding-top: var(--space-2);
+    }
+
+    .card-actions {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-2);
+    }
+
+    @media (min-width: 360px) {
+      .card-actions {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .card-actions .btn-booking-main {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media (min-width: 1060px) {
+      .card-actions {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .card-actions .btn-booking-main {
+        grid-column: auto;
+      }
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: var(--touch-min);
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid transparent;
+      font-family: inherit;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background-color: var(--earth-sage);
+      color: var(--text-inverse);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--earth-sage-hover);
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-surface);
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--bg-surface-hover);
+    }
+
+    .btn-secondary.is-copied {
+      background-color: var(--status-open-bg);
+      border-color: var(--earth-sage);
+      color: var(--status-open-text);
+    }
+
+    .btn-maps {
+      background-color: var(--earth-sage-tint);
+      border-color: var(--status-open-border);
+      color: var(--status-open-text);
+    }
+
+    .btn-maps:hover {
+      background-color: #DCE9E0;
+    }
+
+    .carousel-nav-btn:focus-visible,
+    .carousel-dot:focus-visible {
+      outline: 2px solid var(--border-focus);
+      outline-offset: 2px;
+    }
+
+    .btn-sub-link {
+      background-color: var(--earth-terracotta-tint);
+      border-color: #E7CEC5;
+      color: #8A4B37;
+    }
+
+    .btn-sub-link:hover {
+      background-color: #F2DFD7;
+    }
+
+    .partial-action-note {
+      margin: 0;
+      font-size: var(--text-xs);
+      color: var(--status-clean-text);
+      line-height: 1.4;
+    }
+
+    /* === 6. Empty State === */
+    .empty-state {
+      grid-column: 1 / -1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: var(--space-10) var(--space-5);
+      background-color: var(--bg-surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-lg);
+    }
+
+    .empty-icon-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background-color: var(--bg-surface-sub);
+      color: var(--earth-sand);
+      margin-bottom: var(--space-4);
+    }
+
+    .empty-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+      font-size: var(--text-xs);
+      font-weight: 600;
+      margin-bottom: var(--space-3);
+    }
+
+    .empty-title {
+      margin: 0 0 var(--space-2);
+      font-size: var(--text-lg);
+      color: var(--text-primary);
+    }
+
+    .empty-desc {
+      margin: 0 0 var(--space-5);
+      max-width: 460px;
+      font-size: var(--text-sm);
+      color: var(--text-secondary);
+    }
+
+    .empty-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--space-2);
+    }
+
+    /* === 7. Footer === */
+    .site-footer {
+      margin-top: var(--space-8);
+      padding-top: var(--space-5);
+      border-top: 1px solid var(--border-subtle);
+      font-size: var(--text-xs);
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .site-footer p {
+      margin: 0;
+    }
+
+    /* === 8. Toast === */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+      transform: translate(-50%, 16px);
+      z-index: var(--z-toast);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      max-width: calc(100vw - 32px);
+      padding: 12px 18px;
+      background-color: var(--text-primary);
+      color: var(--text-inverse);
+      border-radius: var(--radius-pill);
+      box-shadow: var(--shadow-toast);
+      font-size: var(--text-sm);
+      font-weight: 500;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .toast.is-visible {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    .toast .icon {
+      color: #8FC0A2;
+    }
+
+    /* === 9. A4 Print Rules === */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 12mm 14mm;
+      }
+
+      * {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      body {
+        background-color: #FFFFFF !important;
+        color: #1C1917 !important;
+        font-size: 9.5pt;
+        line-height: 1.45;
+      }
+
+      .page-shell {
+        max-width: 100%;
+        padding: 0;
+      }
+
+      .filter-panel,
+      .header-actions .btn,
+      .card-actions-wrap,
+      .toast,
+      .empty-state,
+      .notices-summary .chevron,
+      .notices-summary-hint,
+      .carousel-nav-btn,
+      .carousel-dots,
+      .carousel-counter {
+        display: none !important;
+      }
+
+      .carousel-viewport {
+        max-height: 44mm;
+      }
+
+      .site-header {
+        padding-bottom: 8px;
+        margin-bottom: 10px;
+        border-bottom: 1.5pt solid #2D2622;
+      }
+
+      .site-title {
+        font-size: 16pt;
+      }
+
+      .notices-drawer {
+        box-shadow: none !important;
+        border: 1pt solid #C8BFB2 !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .notices-grid {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .playground-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        margin-top: 10px;
+      }
+
+      .playground-card {
+        break-inside: avoid;
+        page-break-inside: avoid;
+        background-color: #FFFFFF !important;
+        border: 1pt solid #C8BFB2 !important;
+        border-radius: 8px;
+        padding: 10px 12px;
+        box-shadow: none !important;
+        gap: 8px;
+      }
+
+      .bento-cell,
+      .card-details,
+      .session-pill,
+      .notice-card {
+        background-color: #FAF9F6 !important;
+        border-color: #D4CCC0 !important;
+      }
+
+      .card-details .details-body {
+        display: flex !important;
+      }
+
+      .details-summary .icon {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header">
+      <div>
+        <div class="eyebrow">
+          <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
+            <circle cx="12" cy="10" r="3"/>
+          </svg>
+          <span id="eyebrowText">KEELUNG 7 DISTRICTS · 公辦免費親子空間</span>
+        </div>
+        <h1 class="site-title">基隆市 7 區室內兒童樂園｜時段快查總表</h1>
+        <p class="site-subtitle" id="siteSubtitle">載入場館資料中...</p>
+      </div>
+
+      <div class="header-actions">
+        <div class="live-clock-pill tabular-nums" aria-live="polite">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"/>
+            <polyline points="12 7 12 12 15.5 14"/>
+          </svg>
+          <span id="liveClockText">--/-- --:--</span>
+        </div>
+        <button type="button" class="btn btn-secondary" id="printBtn">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 6 2 18 2 18 9"/>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+            <rect x="6" y="14" width="12" height="8"/>
+          </svg>
+          <span>列印 A4 總表</span>
+        </button>
+      </div>
+    </header>
+
+    <section class="overview-section" aria-label="今日概況與共通避坑提示">
+      <div class="summary-strip" id="summaryStrip"></div>
+
+      <details class="notices-drawer" id="noticesDrawer" open>
+        <summary class="notices-summary">
+          <span class="notices-summary-left">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"/>
+              <path d="M12 16v-4"/>
+              <path d="M12 8h.01"/>
+            </svg>
+            <span>出發前必看：7 館共通規定與避坑重點</span>
+          </span>
+          <span style="display:inline-flex;align-items:center;gap:8px;">
+            <span class="notices-summary-hint">實務限 128cm 以下 / 著止滑襪 / 週一二休館</span>
+            <svg class="icon icon-sm chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"/>
+            </svg>
+          </span>
+        </summary>
+        <div class="notices-grid" id="commonNoticesGrid"></div>
+      </details>
+    </section>
+
+    <section class="filter-panel" aria-label="場館與時段篩選器">
+      <div class="filter-inner">
+        <div class="district-group" id="districtFilterGroup" role="group" aria-label="行政區篩選"></div>
+
+        <div class="filter-controls-row">
+          <div class="day-control-wrap">
+            <div class="segmented-control" id="dayTypeGroup" role="group" aria-label="平假日場次切換">
+              <button type="button" class="segmented-btn" data-day="weekday" aria-pressed="true">平日（週三–五）</button>
+              <button type="button" class="segmented-btn" data-day="weekend" aria-pressed="false">假日（週六–日）</button>
+            </div>
+            <span class="closed-day-reminder">
+              <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="17" rx="3"/>
+                <line x1="8" y1="2" x2="8" y2="6"/>
+                <line x1="16" y1="2" x2="16" y2="6"/>
+                <line x1="3" y1="10" x2="21" y2="10"/>
+              </svg>
+              <span>全市 7 館皆週一、週二固定休館</span>
+            </span>
+          </div>
+
+          <div class="time-filter-group" role="group" aria-label="時段快查">
+            <button type="button" class="filter-pill is-active" data-period="all" aria-pressed="true">全時段</button>
+            <button type="button" class="filter-pill" data-period="morning" aria-pressed="false">上午</button>
+            <button type="button" class="filter-pill" data-period="afternoon" aria-pressed="false">下午</button>
+            <button type="button" class="filter-pill" data-period="evening" aria-pressed="false">夜間放電</button>
+
+            <label class="time-input-wrap" for="specificTimeInput">
+              <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"/>
+                <polyline points="12 7 12 12 15.5 14"/>
+              </svg>
+              <span class="time-input-label">指定時間</span>
+              <input type="time" id="specificTimeInput" class="time-input" aria-label="指定查詢時間">
+              <button type="button" class="time-clear-btn" id="clearTimeBtn" hidden>清除</button>
+            </label>
+          </div>
+        </div>
+
+        <div class="filter-status-bar" id="filterStatusBar"></div>
+      </div>
+    </section>
+
+    <main>
+      <section class="playground-grid" id="playgroundGrid" aria-live="polite" aria-label="基隆市各區室內兒童樂園卡片列表"></section>
+    </main>
+
+    <footer class="site-footer" id="siteFooter"></footer>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden>
+    <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="20 6 9 17 4 12"/>
+    </svg>
+    <span class="toast-message" id="toastMessage">已複製樂園資訊</span>
+  </div>
+
+  <script id="playgrounds-data" type="application/json">{
+  "schema_version": "1.0.0",
+  "city": "基隆市",
+  "last_updated": "2026-12-11",
+  "common_notices": {
+    "fee_policy": "全市 7 區公辦室內兒童樂園全面免費入場，不限基隆市民（外縣市親子亦可免費線上預約或現場候補）。",
+    "height_policy_summary": "全市 7 館主要幼兒區皆實務限定「身高 128 公分以下」（非坊間常誤傳的 130 公分）；僅七堵館另設「大童區」（128 公分以上且 6–12 歲未入國中學童），跨館務必留意身高門檻。",
+    "socks_policy_summary": "一般幼兒區大人與小孩入場皆須全程穿著「止滑襪」，未穿著者禁止入場；惟七堵館「大童區」規定大人與大童皆須穿著包覆性運動鞋（嚴禁拖鞋、涼鞋、洞洞鞋或跟鞋）。",
+    "booking_penalty_summary": "全市皆採 inline 線上預約與現場候補並行，不開放電話預約。線上預約自場次開始起保留 15 分鐘，逾時自動取消並釋出給現場候補；累計 3 次未到且未取消，系統將自動停權／封鎖線上預約資格（常見為一個月內禁止線上預約）。"
+  },
+  "venues": [
+    {
+      "id": "zhongzheng",
+      "name": "基隆市中正室內兒童樂園",
+      "district": "中正區",
+      "address": "基隆市中正區中正路236號7樓（中正區行政大樓7樓）",
+      "phone": "02-2462-7752（僅供諮詢，不開放電話預約）",
+      "weekday_sessions": [
+        {
+          "session_no": 1,
+          "label": "第一場",
+          "start": "10:00",
+          "end": "11:30",
+          "period": "morning",
+          "note": null
+        },
+        {
+          "session_no": 2,
+          "label": "第二場",
+          "start": "12:30",
+          "end": "14:00",
+          "period": "afternoon",
+          "note": null
+        },
+        {
+          "session_no": 3,
+          "label": "第三場",
+          "start": "14:30",
+          "end": "16:00",
+          "period": "afternoon",
+          "note": null
+        },
+        {
+          "session_no": 4,
+          "label": "第四場",
+          "start": "16:30",
+          "end": "18:00",
+          "period": "afternoon",
+          "note": null
+        }
+      ],
+      "weekend_sessions": [
+        {
+          "session_no": 1,
+          "label": "第一場（早場）",
+          "start": "08:30",
+          "end": "09:50",
+          "period": "morning",
+          "note": "假日限定加開早場（80 分鐘）"
+        },
+        {
+          "session_no": 2,
+          "label": "第二場",
+          "start": "10:00",
+          "end": "11:30",
+          "period": "morning",
+          "note": null
+        },
+        {
+          "session_no": 3,
+          "label": "第三場",
+          "start": "12:30",
+          "end": "14:00",
+          "period": "afternoon",
+          "note": null
+        },
+        {
+          "session_no": 4,
+          "label": "第四場",
+          "start": "14:30",
+          "end": "16:00",
+          "period": "afternoon",
+          "note": null
+        },
+        {
+          "session_no": 5,
+          "label": "第五場",
+          "start": "16:30",
+          "end": "18:00",
+          "period": "afternoon",
+          "note": null
+        }
+      ],
+      "cleaning_gaps": {
+        "weekday": [
+          {
+            "start": "11:30",
+            "end": "12:30"
+          },
+          {
+            "start": "14:00",
+            "end": "14:30"
+          },
+          {
+            "start": "16:00",
+            "end": "16:30"
+          }
+        ],
+        "weekend": [
+          {
+            "start": "09:50",
+            "end": "10:00"
+          },
+          {
+            "start": "11:30",
+            "end": "12:30"
+          },
+          {
+            "start": "14:00",
+            "end": "14:30"
+          },
+          {
+            "start": "16:00",
+            "end": "16:30"
+          }
+        ],
+        "description": "平日中午清消 60 分鐘（11:30–12:30），下午場次間各清消 30 分鐘；假日第一、二場間間隔 10 分鐘（09:50–10:00）換場清消，其餘場間清消 30～60 分鐘，清消期間全面清場不開放。"
+      },
+      "capacity": {
+        "total_limit_text": "每場次 30 組親子",
+        "online_quota_text": "每場次 20 組（開放近 10 天內場次線上預約）",
+        "walk_in_quota_text": "每場次 10 組（另承接逾時 15 分鐘未報到釋出之名額）",
+        "group_definition": "一組可為「1大1小」、「1大2小」或「2大1小」（依 inline 官方預約選項）"
+      },
+      "closed_days": {
+        "weekdays_closed": [
+          1,
+          2
+        ],
+        "description": "每週一、週二固定休館（全區環境清潔消毒與設備維護）",
+        "holiday_note": "週三至週日遇國定假日照常開放並採假日 5 場次；若國定假日逢週一或週二原則仍維持休館（春節或專案連假依基隆市政府兒少處公告調整）。"
+      },
+      "online_booking_url": "https://inline.app/booking/-NlS5TAfh8TanMfWOL1z:inline-live-3/-NlS5TMAjL2ENJL_sD85",
+      "walk_in_rule": {
+        "available": true,
+        "registration_method": "開放入場前至 7 樓現場排隊依序登記／領取候補名額（不保證皆有位）",
+        "late_cancel_minutes": 15,
+        "description": "不開放電話預約，請透過 inline 線上預約或現場排隊候補。線上預約逾時 15 分鐘未報到將自動取消資格並釋出給現場候補；累計 3 次未到未取消，系統將封鎖線上預約權限（約一個月）。"
+      },
+      "rules": {
+        "height_limit_cm": 128,
+        "height_limit_note": "僅限身高 128 公分以下孩童入園（無另設大童區）。",
+        "age_limit": "以身高 128 公分以下為主（嬰幼兒皆可由家長陪同入場）",
+        "adult_accompany": "須由年滿 18 歲以上成年人陪同入場（支援 1大1小、1大2小或 2大1小）",
+        "socks_requirement": "大人與小孩入園皆必須全程穿著止滑襪，未著襪者禁止入場。",
+        "fee": "免費入場",
+        "extra_notes": [
+          "園內全面禁止飲食及飲用飲品",
+          "場外設有置物櫃，借用鑰匙通常須押健保卡等證件",
+          "有突發晚到狀況可事先電洽 02-2462-7752 聯繫館方"
+        ]
+      },
+      "highlights": {
+        "theme": "基隆港灣海洋風情與砲台互動",
+        "featured_play_equipment": [
+          "海洋系大型球池",
+          "燈塔造型溜滑梯",
+          "互動式砲台射球區",
+          "木粒沙坑（砂粒豆池與工程玩具車）",
+          "旋轉木馬球與體能軟墊區"
+        ],
+        "target_group_note": "動靜兼備，砲台射球互動與安全木粒沙坑深受 1–6 歲幼兒喜愛，同棟可順遊圖書館。"
+      },
+      "transportation": {
+        "parking": "中正區行政大樓地下室設有收費停車場（參考費率約 30 元／小時），假日亦可能配合現場管制，建議預留找車位時間。",
+        "public_transit": "可於基隆轉運站或市區搭乘基隆市公車 101、103、104、105、791 等路線至鄰近站點下車步行前往。",
+        "nearby_landmarks": "同棟設有基隆市中正區圖書館；鄰近沙灣歷史文化園區、二沙灣砲台（海門天險）與正濱漁港。"
+      },
+      "source_urls": [
+        "https://inline.app/booking/-NlS5TAfh8TanMfWOL1z:inline-live-3/-NlS5TMAjL2ENJL_sD85",
+        "https://www.klcg.gov.tw/wSite/ct?xItem=53147&ctNode=941&mp=160"
+      ],
+      "verified_date": "2026-12-11",
+      "verification_status": "verified",
+      "photos": [
+        {
+          "src": "images/zhongzheng/01.jpg",
+          "caption": "燈塔溜滑梯、海洋球池、砲台射球與木粒沙坑實景",
+          "source_url": "https://mumu416.pixnet.net/blog/posts/16159052996"
+        },
+        {
+          "src": "images/zhongzheng/02.jpg",
+          "caption": "中正室內兒童樂園入口接待區與海洋牆面",
+          "source_url": "https://mumu416.pixnet.net/blog/posts/16159052996"
+        },
+        {
+          "src": "images/zhongzheng/03.jpg",
+          "caption": "港灣燈塔造型溜滑梯與安全球池遊戲區",
+          "source_url": "https://mumu416.pixnet.net/blog/posts/16159052996"
+        },
+        {
+          "src": "images/zhongzheng/04.jpg",
+          "caption": "互動砲台射球與體能攀爬設施",
+          "source_url": "https://mumu416.pixnet.net/blog/posts/16159052996"
+        },
+        {
+          "src": "images/zhongzheng/05.jpg",
+          "caption": "天然木粒沙坑與幼兒專屬挖沙空間",
+          "source_url": "https://mumu416.pixnet.net/blog/posts/16159052996"
+        }
+      ],
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E5%9F%BA%E9%9A%86%E5%B8%82%E4%B8%AD%E6%AD%A3%E5%AE%A4%E5%85%A7%E5%85%92%E7%AB%A5%E6%A8%82%E5%9C%92%20%E5%9F%BA%E9%9A%86%E5%B8%82%E4%B8%AD%E6%AD%A3%E5%8D%80%E4%B8%AD%E6%AD%A3%E8%B7%AF236%E8%99%9F7%E6%A8%93"
+    },
+    {
+      "id": "qidu",
+      "name": "基隆市七堵室內兒童樂園",
+      "district": "七堵區",
+      "address": "基隆市七堵區光明路21號6樓（七堵區行政大樓6樓）",
+      "phone": "02-2456-5047（僅供諮詢，不開放電話預約）",
+      "weekday_sessions": [
+        {
+          "session_no": 1,
+          "label": "第一場",
+          "start": "10:00",
+          "end": "11:30",
+          "period": "morning",
+          "note": "小童區正常開放；大童區此時段平日主要保留供學校團體電話預約，寒暑假期間才全面開放一般民眾預約"
+        },
+        {
+          "session_no": 2,
+          "label": "第二場",
+          "start": "12:30",
+          "end": "14:00",
+          "period": "afternoon",
+          "note": null
+        },
+        {
+          "session_no": 3,
+          "label": "第三場",
+          "start": "14:30",
+          "end": "16:00",
+          "period": "afternoon",
+          "note": null
+        },
+        {
+          "session_no": 4,
+          "label": "第四場",
+          "start": "16:30",
+          "end": "18:00",
+          "period": "afternoon",
+          "note": null
+        },
+        {
+          "session_no": 5,
+          "label": "第五場（樂園放電夜）",
+          "start": "19:00",
+          "end": "20:30",
+          "period": "evening",
+          "note": "雙薪家庭專屬「樂園放電夜」平日夜間延長開放場次（小童區與大童區皆有開放）"
+        }
+      ],
+      "weekend_sessions": [
+        {
+          "session_no": 1,
+          "label": "第一場（早場）",
+          "start": "08:30",
+          "end": "09:50",
+          "period": "morning",
+          "note": "假日限定加開早場（80 分鐘）"
+        },
+        {
+          "session_no": 2,
+          "label": "第二場",
+          "start": "10:00",
+          "end": "11:30",
+          "period": "morning",
+          "note": null
+        },
+        {
+          "session_no": 3,
+          "label": "第三場",
+          "start": "12:30",
+          "end": "14:00",
+          "period": "afternoon",
+          "note": null
+        },
+        {
+          "session_no": 4,
+          "label": "第四場",
+          "start": "14:30",
+          "end": "16:00",
+          "period": "afternoon",
+          "note": null
+        },
+        {
+          "session_no": 5,
+          "label": "第五場",
+          "start": "16:30",
+          "end": "18:00",
+          "period": "afternoon",
+          "note": null
+        }
+      ],
+      "cleaning_gaps": {
+        "weekday": [
+          {
+            "start": "11:30",
+            "end": "12:30"
+          },
+          {
+            "start": "14:00",
+            "end": "14:30"
+          },
+          {
+            "start": "16:00",
+            "end": "16:30"
+          },
+          {
+            "start": "18:00",
+            "end": "19:00"
+          }
+        ],
+        "weekend": [
+          {
+            "start": "09:50",
+            "end": "10:00"
+          },
+          {
+            "start": "11:30",
+            "end": "12:30"
+          },
+          {
+            "start": "14:00",
+            "end": "14:30"
+          },
+          {
+            "start": "16:00",
+            "end": "16:30"
+          }
+        ],
+        "description": "平日 11:30–12:30 與 18:00–19:00（放電夜前）各清消 60 分鐘，下午場間清消 30 分鐘；假日第一、二場間間隔 10 分鐘（09:50–10:00）換場清消，其餘場間清消 30～60 分鐘，期間全面清場不開放。"
+      },
+      "capacity": {
+        "total_limit_text": "小童區每場 50 組｜大童區每場 30 組（兩區分開預約與管制）",
+        "online_quota_text": "小童區線上 25 組、大童區線上 15 組（提前 10 天每日凌晨 00:00 開放預約）",
+        "walk_in_quota_text": "小童區現場 25 組、大童區現場 15 組（另承接逾時 15 分鐘未報到釋出之名額）",
+        "group_definition": "小童區：1大1小、1大2小或 2大1小；大童區：1 位大童為 1 組，最多由 2 位年滿 18 歲成年人陪同"
+      },
+      "closed_days": {
+        "weekdays_closed": [
+          1,
+          2
+        ],
+        "description": "每週一、週二固定休館（環境清潔消毒與設施維護）",
+        "holiday_note": "週三至週日遇國定假日照常開放並採假日 5 場次（無 19:00 放電夜）；若國定假日逢週一或週二原則仍維持休館，特殊連假依兒少處公告為準。"
+      },
+      "online_booking_url": "https://inline.app/booking/-NVSeY2wffbXuDVk4PUy:inline-live-3/-NVSeYGm83ZM5-BHKK7R-eb241887-653e-42ba-89f5-ff06a18bffee",
+      "walk_in_rule": {
+        "available": true,
+        "registration_method": "開放入場前至 6 樓現場排隊登記，小童區與大童區分流登記入場",
+        "late_cancel_minutes": 15,
+        "description": "不開放一般民眾電話預約（僅大童區平日第一場開放學校團體電話預約），小童區與大童區須各自透過專屬 inline 頁面預約。逾時 15 分鐘未報到即取消資格釋出給現場候補；累計 3 次未到未取消將停權。"
+      },
+      "rules": {
+        "height_limit_cm": 128,
+        "height_limit_note": "【雙區分流】小童區限身高 128 公分以下；大童區限身高 128 公分以上且 6–12 歲（未入國中）學童，邊界身高須查驗健保卡等身分證明文件。",
+        "age_limit": "小童區限身高 128 公分以下；大童區限 6 至 12 歲尚未就讀國中學童",
+        "adult_accompany": "兩區皆須由年滿 18 歲以上成年人陪同入場（每組最多 2 位大人陪同）",
+        "socks_requirement": "【雙區穿鞋規定不同】小童區：大人小孩皆須全程著止滑襪；大童區：大人與學童皆僅限穿著包覆性鞋子（如運動鞋），嚴禁拖鞋、涼鞋、洞洞鞋或跟鞋。",
+        "fee": "免費入場",
+        "extra_notes": [
+          "大童區專屬 inline 預約連結：https://inline.app/booking/-OiRYLpA7YC1eCDA5DKr:inline-live-4",
+          "大童區入園須卸除帽子及有繩配件以確保體能挑戰安全",
+          "園內全面禁止飲食及飲用飲品；借用場外置物櫃鑰匙須押健保卡",
+          "全市目前唯一常態於週三至週五加開 19:00–20:30『樂園放電夜』夜間場的旗艦館"
+        ]
+      },
+      "highlights": {
+        "theme": "鐵道冒險旗艦館（全台少見大小童雙區＋放電夜）",
+        "featured_play_equipment": [
+          "大童區 450 公分「探險號列車」複合式遊具與 350 公分旋轉溜滑梯",
+          "大童區鑽籠、平衡橋、障礙繩索與攀岩牆",
+          "小童區莫蘭迪海洋球池滑梯",
+          "大型木質仿真超市與家家酒區",
+          "築夢賽車場與童伴足撞球"
+        ],
+        "target_group_note": "全市空間最大、唯一同時服務 128cm 以下幼兒與 6–12 歲國小生之旗艦館，平日夜間『樂園放電夜』最適合雙薪家庭下班後帶孩子放電。"
+      },
+      "transportation": {
+        "parking": "七堵區行政大樓設有地下收費停車場（參考費率約 30 元／小時），周邊亦有收費停車場可停放。",
+        "public_transit": "台鐵「七堵車站」下車步行約 650 公尺（約 8–10 分鐘）；可搭基隆市公車 403 等路線於「七堵區行政大樓」站下車即達。",
+        "nearby_landmarks": "鄰近七堵火車站、七堵鐵道紀念公園（舊七堵車站公園）與富民親水公園。"
+      },
+      "source_urls": [
+        "https://inline.app/booking/-NVSeY2wffbXuDVk4PUy:inline-live-3/-NVSeYGm83ZM5-BHKK7R-eb241887-653e-42ba-89f5-ff06a18bffee",
+        "https://inline.app/booking/-OiRYLpA7YC1eCDA5DKr:inline-live-4",
+        "https://www.klcg.gov.tw/wSite/ct?xItem=53147&ctNode=941&mp=160"
+      ],
+      "verified_date": "2026-12-11",
+      "verification_status": "verified",
+      "photos": [
+        {
+          "src": "images/qidu/01.jpg",
+          "caption": "大童區探險號列車與鐵道風格體能挑戰區",
+          "source_url": "https://sunnytin914.pixnet.net/blog/posts/8233993511"
+        },
+        {
+          "src": "images/qidu/02.jpg",
+          "caption": "七堵館球池滑梯、仿真超市、賽車道與足撞球實景",
+          "source_url": "https://sunnytin914.pixnet.net/blog/posts/8233993511"
+        },
+        {
+          "src": "images/qidu/03.jpg",
+          "caption": "莫蘭迪色系海洋球池與寬滑面親子溜滑梯",
+          "source_url": "https://sunnytin914.pixnet.net/blog/posts/8233993511"
+        },
+        {
+          "src": "images/qidu/04.jpg",
+          "caption": "木質仿真超市攤位與幼兒採買推車區",
+          "source_url": "https://sunnytin914.pixnet.net/blog/posts/8233993511"
+        },
+        {
+          "src": "images/qidu/05.jpg",
+          "caption": "寬敞遊戲大廳與體能探索設施全景",
+          "source_url": "https://linyiyi6152.pixnet.net/blog/posts/17342149409"
+        }
+      ],
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E5%9F%BA%E9%9A%86%E5%B8%82%E4%B8%83%E5%A0%B5%E5%AE%A4%E5%85%A7%E5%85%92%E7%AB%A5%E6%A8%82%E5%9C%92%20%E5%9F%BA%E9%9A%86%E5%B8%82%E4%B8%83%E5%A0%B5%E5%8D%80%E5%85%89%E6%98%8E%E8%B7%AF21%E8%99%9F6%E6%A8%93"
+    },
+    {
+      "id": "xinyi",
+      "name": "基隆市信義室內兒童樂園",
+      "district": "信義區",
+      "address": "基隆市信義區信二路179號5樓（信義區公所大樓5樓）",
+      "phone": "02-2428-9096（僅供諮詢，不開放電話預約）",
+      "weekday_sessions": [
+        {
+          "session_no": 1,
+          "label": "第一場",
+          "start": "10:00",
+          "end": "11:30",
+          "period": "morning",
+          "note": null
+        },
+        {
+          "session_no": 2,
+          "label": "第二場",
+          "start": "12:30",
+          "end": "14:00",
+          "period": "afternoon",
+          "note": null
+        },
+        {
+          "session_no": 3,
+          "label": "第三場",
+          "start": "14:30",
+          "end": "16:00",
+          "period": "afternoon",
+          "note": null
+        },
+        {
+          "session_no": 4,
+          "label": "第四場",
+          "start": "16:30",
+          "end": "18:00",
+          "period": "afternoon",
+          "note": null
+        }
+      ],
+      "weekend_sessions": [
+        {
+          "session_no": 1,
+          "label": "第一場（早場）",
+          "start": "08:30",
+          "end": "09:50",
+          "period": "morning",
+          "note": "假日限定加開早場（80 分鐘）"
+        },
+        {
+          "session_no": 2,
+          "label": "第二場",
+          "start": "10:00",
+          "end": "11:30",
+          "period": "morning",
+          "note": null
+        },
+        {
+          "session_no": 3,
+          "label": "第三場",
+          "start": "12:30",
+          "end": "14:00",
+          "period": "afternoon",
+          "note": null
+        },
+        {
+          "session_no": 4,
+          "label": "第四場",
+          "start": "14:30",
+          "end": "16:00",
+          "period": "afternoon",
+          "note": null
+        },
+        {
+          "session_no": 5,
+          "label": "第五場",
+          "start": "16:30",
+          "end": "18:00",
+          "period": "afternoon",
+          "note": null
+        }
+      ],
+      "cleaning_gaps": {
+        "weekday": [
+          {
+            "start": "11:30",
+            "end": "12:30"
+          },
+          {
+            "start": "14:00",
+            "end": "14:30"
+          },
+          {
+            "start": "16:00",
+            "end": "16:30"
+          }
+        ],
+        "weekend": [
+          {
+            "start": "09:50",
+            "end": "10:00"
+          },
+          {
+            "start": "11:30",
+            "end": "12:30"
+          },
+          {
+            "start": "14:00",
+            "end": "14:30"
+          },
+          {
+            "start": "16:00",
+            "end": "16:30"
+          }
+        ],
+        "description": "平日中午清消 60 分鐘（11:30–12:30），下午場間各清消 30 分鐘；假日第一、二場間間隔 10 分鐘（09:50–10:00）換場，其餘場間清消 30～60 分鐘，期間全面清場不開放。"
+      },
+      "capacity": {
+        "total_limit_text": "每場次 40 組親子",
+        "online_quota_text": "每場次 25 組（提前 10 天每日凌晨 00:00 開放預約）",
+        "walk_in_quota_text": "每場次 15 組（另承接線上取消或逾時 15 分鐘未報到釋出名額）",
+        "group_definition": "一組可為「1大1小」、「1大2小」或「2大1小」（每人每日限預約 1 場）"
+      },
+      "closed_days": {
+        "weekdays_closed": [
+          1,
+          2
+        ],
+        "description": "每週一、週二固定休館（全區環境清消與維護）",
+        "holiday_note": "週三至週日遇國定假日照常開放並採假日 5 場次；若國定假日逢週一或週二原則仍維持休館（春節或連假異動依兒少處公告為準）。"
+      },
+      "online_booking_url": "https://inline.app/booking/-NRfHeGGL7GvDVtsjhjm:inline-live-3/-NRfHeWnOk74kJIhOOlg",
+      "walk_in_rule": {
+        "available": true,
+        "registration_method": "開放入場前至 5 樓現場直接排隊登記（每場保留 15 組現場名額）",
+        "late_cancel_minutes": 15,
+        "description": "不開放電話預約，請透過 inline 線上預約或現場排隊候補。線上預約逾時 15 分鐘未報到將自動取消資格並釋出給現場候補；無故未到且未取消累計達 3 次，系統將自動列入黑名單停權。"
+      },
+      "rules": {
+        "height_limit_cm": 128,
+        "height_limit_note": "僅限身高 128 公分以下孩童入園（無另設大童區）。",
+        "age_limit": "以身高 128 公分以下為主",
+        "adult_accompany": "須由年滿 18 歲以上成年人陪同入場（支援 1大1小、1大2小或 2大1小）",
+        "socks_requirement": "大人與小孩入園皆必須全程穿著止滑襪，未著止滑襪者禁止入場。",
+        "fee": "免費入場",
+        "extra_notes": [
+          "園內全面禁止飲食及飲用飲品",
+          "園內無獨立廁所，須至區公所大樓其他樓層使用洗手間",
+          "遇突發晚到狀況可事先電洽 02-2428-9096 聯繫館方"
+        ]
+      },
+      "highlights": {
+        "theme": "全市首座啟用・動感球池與超跑小鎮",
+        "featured_play_equipment": [
+          "彩球踏浪大型繽紛球池",
+          "旋轉棒棒糖與椰子樹旋轉滑索感統區",
+          "幼童超跑造型滑步車小跑道",
+          "美味仿真超市與攤位家家酒區",
+          "繽紛互動大氣球區"
+        ],
+        "target_group_note": "基隆市第一座室內兒童樂園，設施設備兼顧前庭覺感統與模擬商店角色扮演，適合 1–6 歲幼兒。"
+      },
+      "transportation": {
+        "parking": "信義區公所周邊設有配合／公有收費停車場（如信二路立體／公有停車場）及路邊停車格，假日市場人潮多、車位較搶手。",
+        "public_transit": "搭乘基隆市公車 202（深美國小線）、203（深澳坑線）、204（教忠街線）於「信義區公所」站下車即達。",
+        "nearby_landmarks": "鄰近基隆市立圖書館總館、信義市場、希望之丘公園遊戲場、中正公園與基隆塔。"
+      },
+      "source_urls": [
+        "https://inline.app/booking/-NRfHeGGL7GvDVtsjhjm:inline-live-3/-NRfHeWnOk74kJIhOOlg",
+        "https://www.klcg.gov.tw/wSite/ct?xItem=53147&ctNode=941&mp=160"
+      ],
+      "verified_date": "2026-12-11",
+      "verification_status": "verified",
+      "photos": [
+        {
+          "src": "images/xinyi/01.png",
+          "caption": "信義室內兒童樂園入口與空間導覽",
+          "source_url": "https://linyiyi6152.pixnet.net/blog/posts/17341284515"
+        },
+        {
+          "src": "images/xinyi/02.jpg",
+          "caption": "彩球踏浪大球池與旋轉椰子樹感統設施",
+          "source_url": "https://www.abic.com.tw/place/view/id/14944"
+        },
+        {
+          "src": "images/xinyi/03.png",
+          "caption": "仿真美味超市與家家酒小廚房扮演區",
+          "source_url": "https://linyiyi6152.pixnet.net/blog/posts/17341284515"
+        },
+        {
+          "src": "images/xinyi/04.png",
+          "caption": "幼童超跑造型滑步車小跑道與動態區",
+          "source_url": "https://linyiyi6152.pixnet.net/blog/posts/17341284515"
+        },
+        {
+          "src": "images/xinyi/05.png",
+          "caption": "繽紛感統軟墊與旋轉棒棒糖設施區",
+          "source_url": "https://linyiyi6152.pixnet.net/blog/posts/17341284515"
+        }
+      ],
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E5%9F%BA%E9%9A%86%E5%B8%82%E4%BF%A1%E7%BE%A9%E5%AE%A4%E5%85%A7%E5%85%92%E7%AB%A5%E6%A8%82%E5%9C%92%20%E5%9F%BA%E9%9A%86%E5%B8%82%E4%BF%A1%E7%BE%A9%E5%8D%80%E4%BF%A1%E4%BA%8C%E8%B7%AF179%E8%99%9F5%E6%A8%93"
+    },
+    {
+      "id": "anle",
+      "name": "基隆市安樂室內兒童樂園",
+      "district": "安樂區",
+      "address": "基隆市安樂區麥金路482號7樓（基隆市婦幼福利服務中心7樓）",
+      "phone": "02-2434-8569（僅供諮詢，不開放電話預約）",
+      "weekday_sessions": [
+        {
+          "session_no": 1,
+          "label": "第一場",
+          "start": "10:00",
+          "end": "11:30",
+          "period": "morning",
+          "note": null
+        },
+        {
+          "session_no": 2,
+          "label": "第二場",
+          "start": "12:30",
+          "end": "14:00",
+          "period": "afternoon",
+          "note": null
+        },
+        {
+          "session_no": 3,
+          "label": "第三場",
+          "start": "14:30",
+          "end": "16:00",
+          "period": "afternoon",
+          "note": null
+        },
+        {
+          "session_no": 4,
+          "label": "第四場",
+          "start": "16:30",
+          "end": "18:00",
+          "period": "afternoon",
+          "note": null
+        }
+      ],
+      "weekend_sessions": [
+        {
+          "session_no": 1,
+          "label": "第一場（早場）",
+          "start": "08:30",
+          "end": "09:50",
+          "period": "morning",
+          "note": "假日限定加開早場（80 分鐘）"
+        },
+        {
+          "session_no": 2,
+          "label": "第二場",
+          "start": "10:00",
+          "end": "11:30",
+          "period": "morning",
+          "note": null
+        },
+        {
+          "session_no": 3,
+          "label": "第三場",
+          "start": "12:30",
+          "end": "14:00",
+          "period": "afternoon",
+          "note": null
+        },
+        {
+          "session_no": 4,
+          "label": "第四場",
+          "start": "14:30",
+          "end": "16:00",
+          "period": "afternoon",
+          "note": null
+        },
+        {
+          "session_no": 5,
+          "label": "第五場",
+          "start": "16:30",
+          "end": "18:00",
+          "period": "afternoon",
+          "note": null
+        }
+      ],
+      "cleaning_gaps": {
+        "weekday": [
+          {
+            "start": "11:30",
+            "end": "12:30"
+          },
+          {
+            "start": "14:00",
+            "end": "14:30"
+          },
+          {
+            "start": "16:00",
+            "end": "16:30"
+          }
+        ],
+        "weekend": [
+          {
+            "start": "09:50",
+            "end": "10:00"
+          },
+          {
+            "start": "11:30",
+            "end": "12:30"
+          },
+          {
+            "start": "14:00",
+            "end": "14:30"
+          },
+          {
+            "start": "16:00",
+            "end": "16:30"
+          }
+        ],
+        "description": "平日中午清消 60 分鐘（11:30–12:30），下午場間各清消 30 分鐘；假日第一、二場間間隔 10 分鐘（09:50–10:00）換場，其餘場間清消 30～60 分鐘，期間全面清場不開放。"
+      },
+      "capacity": {
+        "total_limit_text": "每場次 25 組親子",
+        "online_quota_text": "每場次 15 組（開放近 10 天內場次，每日凌晨 00:00 解鎖新一日）",
+        "walk_in_quota_text": "每場次 10 組（現場排隊名額有限，不保證皆可候補入場）",
+        "group_definition": "一組可為「1大1小」、「1大2小」或「2大1小」；若為「2大2小」須拆分為兩組「1大1小」預約，不可選 3 位大人或僅大人入場"
+      },
+      "closed_days": {
+        "weekdays_closed": [
+          1,
+          2
+        ],
+        "description": "每週一、週二固定休館（全區環境清潔消毒）",
+        "holiday_note": "週三至週日及國定假日原則開放並採假日 5 場次；若國定假日逢週一或週二原則仍維持休館（註：2025 年下半年曾因屋頂整修暫停營運，已完工並恢復正常開放）。"
+      },
+      "online_booking_url": "https://inline.app/booking/-NrnYyYoztC7vCb9gFft:inline-live-3",
+      "walk_in_rule": {
+        "available": true,
+        "registration_method": "場次開始前至 7 樓現場排隊候補（現場限 10 組名額）",
+        "late_cancel_minutes": 15,
+        "description": "不開放電話預約，請透過 inline 線上預約或現場候補。線上預約逾時 15 分鐘未報到將取消該場次資格並釋出給現場候位；累計 3 次未到將遭系統自動封鎖停權。"
+      },
+      "rules": {
+        "height_limit_cm": 128,
+        "height_limit_note": "僅限身高 128 公分以下孩童入園（無另設大童區）。",
+        "age_limit": "以身高 128 公分以下為主（請注意與同棟 3 樓限 0–6 歲之安樂親子館區隔）",
+        "adult_accompany": "須由年滿 18 歲以上成年人陪同入場（支援 1大1小、1大2小或 2大1小）",
+        "socks_requirement": "大人與孩童入園皆必須全程穿著止滑襪，未著襪者禁止入園。",
+        "fee": "免費入場",
+        "extra_notes": [
+          "本館位於婦幼福利服務中心 7 樓，同棟 3 樓為「安樂親子館（0–6 歲托育資源中心）」，兩者預約與場次規定完全獨立，請勿跑錯樓層",
+          "2025 年 8 月因大樓屋頂整修暫停營運，現已完工並全面恢復正常開放",
+          "園內全面禁止飲食及飲用飲品"
+        ]
+      },
+      "highlights": {
+        "theme": "鐵道小火車與模擬街道電動車賽道",
+        "featured_play_equipment": [
+          "定時行駛隧道平交道旋轉小火車",
+          "模擬街道兒童電動摩托車與滑步車賽道",
+          "編織吊球協調區",
+          "互動投影溜滑梯、跳床與球池",
+          "大型泡棉積木與商店街家家酒區"
+        ],
+        "target_group_note": "車車與火車迷幼兒最愛，設施豐富且同棟還有親子館與婦幼遊戲室可一站式順遊。"
+      },
+      "transportation": {
+        "parking": "婦幼福利服務中心地下設有免費停車場但車位極少（假日極易客滿）；可改停周邊路邊停車格或「歐特儀鶯歌石溪停車場」（步行約 5 分鐘）。",
+        "public_transit": "搭乘基隆市公車 501 或國道／市區客運 1031 等路線於「婦幼福利服務中心」站下車即達。",
+        "nearby_landmarks": "同棟 3 樓為安樂親子館、1 及 4 樓另有婦幼遊戲空間；鄰近基隆長庚醫院商圈、鶯歌石溪與情人湖公園。"
+      },
+      "source_urls": [
+        "https://inline.app/booking/-NrnYyYoztC7vCb9gFft:inline-live-3",
+        "https://www.klcg.gov.tw/wSite/ct?xItem=53147&ctNode=941&mp=160"
+      ],
+      "verified_date": "2026-12-11",
+      "verification_status": "verified",
+      "photos": [
+        {
+          "src": "images/anle/01.jpg",
+          "caption": "模擬街道、兒童電動機車與編織吊球空間",
+          "source_url": "https://www.abic.com.tw/place/view/id/15418"
+        },
+        {
+          "src": "images/anle/02.jpg",
+          "caption": "歐風烘焙坊、咖啡館造景與跳床遊戲區",
+          "source_url": "https://www.klcg.gov.tw/wSite/ct?xItem=53147&ctNode=941&mp=160"
+        },
+        {
+          "src": "images/anle/03.jpg",
+          "caption": "模擬城市街道車道、加油站與隧道拱門",
+          "source_url": "https://www.popdaily.com.tw/forum/travel/1568551"
+        },
+        {
+          "src": "images/anle/04.jpg",
+          "caption": "館內公告之基隆 7 大主題室內樂園導覽海報",
+          "source_url": "https://www.popdaily.com.tw/forum/travel/1568551"
+        },
+        {
+          "src": "images/anle/05.jpg",
+          "caption": "7 樓樂園入口、鞋櫃置水區與 128cm 身高量尺",
+          "source_url": "https://www.popdaily.com.tw/forum/travel/1568551"
+        }
+      ],
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E5%9F%BA%E9%9A%86%E5%B8%82%E5%AE%89%E6%A8%82%E5%AE%A4%E5%85%A7%E5%85%92%E7%AB%A5%E6%A8%82%E5%9C%92%20%E5%9F%BA%E9%9A%86%E5%B8%82%E5%AE%89%E6%A8%82%E5%8D%80%E9%BA%A5%E9%87%91%E8%B7%AF482%E8%99%9F7%E6%A8%93"
+    },
+    {
+      "id": "renai",
+      "name": "基隆市仁愛室內兒童樂園",
+      "district": "仁愛區",
+      "address": "基隆市仁愛區光一路28號6樓（仁愛區行政中心6樓，建議由後方華六街進出）",
+      "phone": "02-2430-0360（僅供諮詢，不開放電話預約）",
+      "weekday_sessions": [
+        {
+          "session_no": 1,
+          "label": "第一場",
+          "start": "10:00",
+          "end": "11:30",
+          "period": "morning",
+          "note": null
+        },
+        {
+          "session_no": 2,
+          "label": "第二場",
+          "start": "12:30",
+          "end": "14:00",
+          "period": "afternoon",
+          "note": null
+        },
+        {
+          "session_no": 3,
+          "label": "第三場",
+          "start": "14:30",
+          "end": "16:00",
+          "period": "afternoon",
+          "note": null
+        },
+        {
+          "session_no": 4,
+          "label": "第四場",
+          "start": "16:30",
+          "end": "18:00",
+          "period": "afternoon",
+          "note": null
+        }
+      ],
+      "weekend_sessions": [
+        {
+          "session_no": 1,
+          "label": "第一場（早場）",
+          "start": "08:30",
+          "end": "09:50",
+          "period": "morning",
+          "note": "假日限定加開早場（80 分鐘）"
+        },
+        {
+          "session_no": 2,
+          "label": "第二場",
+          "start": "10:00",
+          "end": "11:30",
+          "period": "morning",
+          "note": null
+        },
+        {
+          "session_no": 3,
+          "label": "第三場",
+          "start": "12:30",
+          "end": "14:00",
+          "period": "afternoon",
+          "note": null
+        },
+        {
+          "session_no": 4,
+          "label": "第四場",
+          "start": "14:30",
+          "end": "16:00",
+          "period": "afternoon",
+          "note": null
+        },
+        {
+          "session_no": 5,
+          "label": "第五場",
+          "start": "16:30",
+          "end": "18:00",
+          "period": "afternoon",
+          "note": null
+        }
+      ],
+      "cleaning_gaps": {
+        "weekday": [
+          {
+            "start": "11:30",
+            "end": "12:30"
+          },
+          {
+            "start": "14:00",
+            "end": "14:30"
+          },
+          {
+            "start": "16:00",
+            "end": "16:30"
+          }
+        ],
+        "weekend": [
+          {
+            "start": "09:50",
+            "end": "10:00"
+          },
+          {
+            "start": "11:30",
+            "end": "12:30"
+          },
+          {
+            "start": "14:00",
+            "end": "14:30"
+          },
+          {
+            "start": "16:00",
+            "end": "16:30"
+          }
+        ],
+        "description": "平日中午清消 60 分鐘（11:30–12:30），下午場間各清消 30 分鐘；假日第一、二場間間隔 10 分鐘（09:50–10:00）換場，其餘場間清消 30～60 分鐘，期間全面清場不開放。"
+      },
+      "capacity": {
+        "total_limit_text": "每場次 25 組親子",
+        "online_quota_text": "每場次 15 組（開放未來 14 天內場次，每日凌晨 00:00 遞延開放）",
+        "walk_in_quota_text": "每場次 10 組（另承接逾時 15 分鐘未報到釋出之名額）",
+        "group_definition": "一組可為「1大1小」、「1大2小」或「2大1小」"
+      },
+      "closed_days": {
+        "weekdays_closed": [
+          1,
+          2
+        ],
+        "description": "每週一、週二固定休館（全區環境清潔消毒與設備維護）",
+        "holiday_note": "週三至週日遇國定假日照常開放並採假日 5 場次；若國定假日逢週一或週二原則仍維持休館（春節或專案連假依兒少處公告為準）。"
+      },
+      "online_booking_url": "https://inline.app/booking/-O23feyDEPSNW_sx3ZEc:inline-live-3",
+      "walk_in_rule": {
+        "available": true,
+        "registration_method": "場次開始前至 6 樓現場排隊候補登記（每場保留 10 組現場名額）",
+        "late_cancel_minutes": 15,
+        "description": "不開放電話預約，請透過 inline 線上預約或現場排隊候補。線上預約逾時 15 分鐘未報到將自動取消該場次資格並釋出給現場候位；累計 3 次未到且未取消將遭系統封鎖停權。"
+      },
+      "rules": {
+        "height_limit_cm": 128,
+        "height_limit_note": "僅限身高 128 公分（含）以下孩童入園（無另設大童區）。",
+        "age_limit": "以身高 128 公分（含）以下為主",
+        "adult_accompany": "須由年滿 18 歲以上成年人陪同入場（支援 1大1小、1大2小或 2大1小）",
+        "socks_requirement": "大人與小孩進入園區皆必須全程著襪（建議止滑襪），未著襪者禁止入場。",
+        "fee": "免費入場",
+        "extra_notes": [
+          "館內無設置飲水機，須自備飲用水並放置於指定飲水區",
+          "園內全面禁止飲食及攜帶飲料入內",
+          "建議由仁愛區行政中心後方「華六街」出入口進出較為順暢"
+        ]
+      },
+      "highlights": {
+        "theme": "市鳥黑鳶與夢幻天空飛天小火車",
+        "featured_play_equipment": [
+          "定時搭乘「飛天迴轉小火車」",
+          "約 6 萬顆海洋球大球池",
+          "雲朵快速溜滑梯、水管滑道與攀爬網架",
+          "360 度瘋狂搖滾旋轉椅",
+          "彈力翹翹板與幼兒感統遊具"
+        ],
+        "target_group_note": "球池規模大且擁有高人氣飛天小火車，近基隆火車站與廟口夜市商圈，下雨天市區溜小孩首選。"
+      },
+      "transportation": {
+        "parking": "仁愛區行政大樓設有地下收費停車場（參考費率約 30 元／小時），惟地下停車場無直達 6 樓樂園之電梯，停好車後須先步行至 B1 或 1 樓大廳轉乘電梯；周邊另有平面停車場。",
+        "public_transit": "台鐵「基隆車站」下車步行可達；或搭乘基隆市公車 501、502 等路線至「成功加油站」下車步行約 400 公尺。",
+        "nearby_landmarks": "同棟設有基隆市仁愛區圖書館；鄰近仁愛市場、基隆廟口夜市與基隆火車站商圈。"
+      },
+      "source_urls": [
+        "https://inline.app/booking/-O23feyDEPSNW_sx3ZEc:inline-live-3",
+        "https://www.klcg.gov.tw/wSite/ct?xItem=53147&ctNode=941&mp=160"
+      ],
+      "verified_date": "2026-12-11",
+      "verification_status": "verified",
+      "photos": [
+        {
+          "src": "images/renai/01.jpg",
+          "caption": "高人氣空中飛天迴轉小火車實景",
+          "source_url": "https://in888666.pixnet.net/blog/posts/5071310949"
+        },
+        {
+          "src": "images/renai/02.jpg",
+          "caption": "仁愛室內兒童樂園攀爬與溜滑梯空間",
+          "source_url": "https://in888666.pixnet.net/blog/posts/5071310949"
+        },
+        {
+          "src": "images/renai/03.jpg",
+          "caption": "雲朵快速溜滑梯與彩虹攀爬探索區",
+          "source_url": "https://in888666.pixnet.net/blog/posts/5071310949"
+        },
+        {
+          "src": "images/renai/04.jpg",
+          "caption": "六萬顆銀白海洋球池與夢幻雲朵造景",
+          "source_url": "https://in888666.pixnet.net/blog/posts/5071310949"
+        },
+        {
+          "src": "images/renai/05.jpg",
+          "caption": "黑鳶天空主題大空間與親子遊具一覽",
+          "source_url": "https://in888666.pixnet.net/blog/posts/5071310949"
+        }
+      ],
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E5%9F%BA%E9%9A%86%E5%B8%82%E4%BB%81%E6%84%9B%E5%AE%A4%E5%85%A7%E5%85%92%E7%AB%A5%E6%A8%82%E5%9C%92%20%E5%9F%BA%E9%9A%86%E5%B8%82%E4%BB%81%E6%84%9B%E5%8D%80%E5%85%89%E4%B8%80%E8%B7%AF28%E8%99%9F6%E6%A8%93"
+    },
+    {
+      "id": "zhongshan",
+      "name": "基隆市中山室內兒童樂園",
+      "district": "中山區",
+      "address": "基隆市中山區文化路168號5樓（中山區行政大樓5樓）",
+      "phone": "02-2425-0968（僅供諮詢，不開放電話預約）",
+      "weekday_sessions": [
+        {
+          "session_no": 1,
+          "label": "第一場",
+          "start": "10:00",
+          "end": "11:30",
+          "period": "morning",
+          "note": null
+        },
+        {
+          "session_no": 2,
+          "label": "第二場",
+          "start": "12:30",
+          "end": "14:00",
+          "period": "afternoon",
+          "note": null
+        },
+        {
+          "session_no": 3,
+          "label": "第三場",
+          "start": "14:30",
+          "end": "16:00",
+          "period": "afternoon",
+          "note": null
+        },
+        {
+          "session_no": 4,
+          "label": "第四場",
+          "start": "16:30",
+          "end": "18:00",
+          "period": "afternoon",
+          "note": null
+        }
+      ],
+      "weekend_sessions": [
+        {
+          "session_no": 1,
+          "label": "第一場（早場）",
+          "start": "08:30",
+          "end": "09:50",
+          "period": "morning",
+          "note": "假日限定加開早場（80 分鐘）"
+        },
+        {
+          "session_no": 2,
+          "label": "第二場",
+          "start": "10:00",
+          "end": "11:30",
+          "period": "morning",
+          "note": null
+        },
+        {
+          "session_no": 3,
+          "label": "第三場",
+          "start": "12:30",
+          "end": "14:00",
+          "period": "afternoon",
+          "note": null
+        },
+        {
+          "session_no": 4,
+          "label": "第四場",
+          "start": "14:30",
+          "end": "16:00",
+          "period": "afternoon",
+          "note": null
+        },
+        {
+          "session_no": 5,
+          "label": "第五場",
+          "start": "16:30",
+          "end": "18:00",
+          "period": "afternoon",
+          "note": null
+        }
+      ],
+      "cleaning_gaps": {
+        "weekday": [
+          {
+            "start": "11:30",
+            "end": "12:30"
+          },
+          {
+            "start": "14:00",
+            "end": "14:30"
+          },
+          {
+            "start": "16:00",
+            "end": "16:30"
+          }
+        ],
+        "weekend": [
+          {
+            "start": "09:50",
+            "end": "10:00"
+          },
+          {
+            "start": "11:30",
+            "end": "12:30"
+          },
+          {
+            "start": "14:00",
+            "end": "14:30"
+          },
+          {
+            "start": "16:00",
+            "end": "16:30"
+          }
+        ],
+        "description": "平日中午清消 60 分鐘（11:30–12:30），下午場間各清消 30 分鐘；假日第一、二場間間隔 10 分鐘（09:50–10:00）換場，其餘場間清消 30～60 分鐘，期間全面清場不開放。"
+      },
+      "capacity": {
+        "total_limit_text": "每場次 30 組親子",
+        "online_quota_text": "每場次 20 組（開放未來 14 天內場次，每日凌晨 00:00 釋出新一日名額）",
+        "walk_in_quota_text": "每場次 10 組（另承接逾時 15 分鐘未報到釋出名額）",
+        "group_definition": "一組可為「1大1小」、「1大2小」或「2大1小」"
+      },
+      "closed_days": {
+        "weekdays_closed": [
+          1,
+          2
+        ],
+        "description": "每週一、週二固定休館（全區環境清潔消毒）",
+        "holiday_note": "週三至週日遇國定假日照常開放並採假日 5 場次；若國定假日逢週一或週二原則仍維持休館，春節或專案連假依兒少處公告為準。"
+      },
+      "online_booking_url": "https://inline.app/booking/-NlS6CPNIYZtnQ8yMWVq:inline-live-3/-NlS6CbFty1q8ASN3owP-8bab8ef5-5358-4e90-bfb7-885a56873929",
+      "walk_in_rule": {
+        "available": true,
+        "registration_method": "場次開始前至 5 樓現場排隊報名（每場保留 10 組現場名額）",
+        "late_cancel_minutes": 15,
+        "description": "不開放電話預約，請透過 inline 線上預約或現場排隊候補。線上預約無故遲到 15 分鐘將取消該場次資格並釋出給現場排隊民眾；累計 3 次未到，系統將於一個月內禁止線上預約。"
+      },
+      "rules": {
+        "height_limit_cm": 128,
+        "height_limit_note": "僅限身高 128 公分以下孩童入園（無另設大童區）。",
+        "age_limit": "以身高 128 公分以下為主",
+        "adult_accompany": "須由年滿 18 歲以上成年人陪同入場（支援 1大1小、1大2小或 2大1小）",
+        "socks_requirement": "大人與小孩入園皆必須全程穿著襪子（建議止滑襪），未著襪者禁止入園。",
+        "fee": "免費入場",
+        "extra_notes": [
+          "園內全面禁止飲食及飲用飲品",
+          "角色扮演變裝服飾使用完畢須協助歸位",
+          "平日地下停車場僅開放至 17:00，參加第四場（16:30–18:00）須留意車輛出場時間"
+        ]
+      },
+      "highlights": {
+        "theme": "夢幻花園旋轉木馬與角色變裝",
+        "featured_play_equipment": [
+          "室內夢幻旋轉木馬",
+          "角色扮演 Cosplay 變裝區（警察、消防員、公主裝等）",
+          "花朵造型球池與夢幻溜滑梯",
+          "花朵攀爬牆與投籃區",
+          "滑步車賽道與大型拼插積木"
+        ],
+        "target_group_note": "擁有基隆各館少見的室內旋轉木馬與精緻變裝區，深受 1–6 歲愛拍照與喜歡角色扮演的幼兒喜愛。"
+      },
+      "transportation": {
+        "parking": "【平假日差異】平日中山區行政大樓地下停車場開放至 17:00；假日地下停車場不開放，須改停區公所旁斜坡或周邊路邊白線／停車格；大樓下方設有機車停車位。",
+        "public_transit": "搭乘基隆市公車 302（中山高中線）於「中山區行政大樓」站下車即達。",
+        "nearby_landmarks": "鄰近外木山海岸風景區、球子山燈塔、白米甕砲台與基隆燈塔。"
+      },
+      "source_urls": [
+        "https://inline.app/booking/-NlS6CPNIYZtnQ8yMWVq:inline-live-3/-NlS6CbFty1q8ASN3owP-8bab8ef5-5358-4e90-bfb7-885a56873929",
+        "https://www.klcg.gov.tw/wSite/ct?xItem=53147&ctNode=941&mp=160"
+      ],
+      "verified_date": "2026-12-11",
+      "verification_status": "verified",
+      "photos": [
+        {
+          "src": "images/zhongshan/01.jpg",
+          "caption": "中山區室內兒童樂園童話花園主題牆與大積木區",
+          "source_url": "https://dong1104.pixnet.net/blog/posts/49445624"
+        },
+        {
+          "src": "images/zhongshan/02.jpg",
+          "caption": "夢幻花園室內旋轉木馬遊樂設施",
+          "source_url": "https://dong1104.pixnet.net/blog/posts/49445624"
+        },
+        {
+          "src": "images/zhongshan/03.jpg",
+          "caption": "花朵造型球池、溜滑梯與攀爬探索區",
+          "source_url": "https://dong1104.pixnet.net/blog/posts/49445624"
+        },
+        {
+          "src": "images/zhongshan/04.jpg",
+          "caption": "角色扮演變裝服飾與家家酒商店區",
+          "source_url": "https://dong1104.pixnet.net/blog/posts/49445624"
+        },
+        {
+          "src": "images/zhongshan/05.jpg",
+          "caption": "幼兒滑步車小賽道與動態遊具空間",
+          "source_url": "https://dong1104.pixnet.net/blog/posts/49445624"
+        }
+      ],
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E5%9F%BA%E9%9A%86%E5%B8%82%E4%B8%AD%E5%B1%B1%E5%AE%A4%E5%85%A7%E5%85%92%E7%AB%A5%E6%A8%82%E5%9C%92%20%E5%9F%BA%E9%9A%86%E5%B8%82%E4%B8%AD%E5%B1%B1%E5%8D%80%E6%96%87%E5%8C%96%E8%B7%AF168%E8%99%9F5%E6%A8%93"
+    },
+    {
+      "id": "nuannuan",
+      "name": "基隆市暖暖室內兒童樂園",
+      "district": "暖暖區",
+      "address": "基隆市暖暖區東勢街2號5樓（暖暖區公所行政大樓5樓）",
+      "phone": "02-2458-0049（僅供諮詢，不開放電話預約）",
+      "weekday_sessions": [
+        {
+          "session_no": 1,
+          "label": "第一場",
+          "start": "10:00",
+          "end": "11:30",
+          "period": "morning",
+          "note": null
+        },
+        {
+          "session_no": 2,
+          "label": "第二場",
+          "start": "12:30",
+          "end": "14:00",
+          "period": "afternoon",
+          "note": null
+        },
+        {
+          "session_no": 3,
+          "label": "第三場",
+          "start": "14:30",
+          "end": "16:00",
+          "period": "afternoon",
+          "note": null
+        },
+        {
+          "session_no": 4,
+          "label": "第四場",
+          "start": "16:30",
+          "end": "18:00",
+          "period": "afternoon",
+          "note": null
+        }
+      ],
+      "weekend_sessions": [
+        {
+          "session_no": 1,
+          "label": "第一場（早場）",
+          "start": "08:30",
+          "end": "09:45",
+          "period": "morning",
+          "note": "暖暖館 inline 系統顯示假日第一場為 08:30–09:45（部分網路資訊載至 09:50，實際以當日 inline 頁面為準）"
+        },
+        {
+          "session_no": 2,
+          "label": "第二場",
+          "start": "10:00",
+          "end": "11:30",
+          "period": "morning",
+          "note": null
+        },
+        {
+          "session_no": 3,
+          "label": "第三場",
+          "start": "12:30",
+          "end": "14:00",
+          "period": "afternoon",
+          "note": null
+        },
+        {
+          "session_no": 4,
+          "label": "第四場",
+          "start": "14:30",
+          "end": "16:00",
+          "period": "afternoon",
+          "note": null
+        },
+        {
+          "session_no": 5,
+          "label": "第五場",
+          "start": "16:30",
+          "end": "18:00",
+          "period": "afternoon",
+          "note": null
+        }
+      ],
+      "cleaning_gaps": {
+        "weekday": [
+          {
+            "start": "11:30",
+            "end": "12:30"
+          },
+          {
+            "start": "14:00",
+            "end": "14:30"
+          },
+          {
+            "start": "16:00",
+            "end": "16:30"
+          }
+        ],
+        "weekend": [
+          {
+            "start": "09:45",
+            "end": "10:00"
+          },
+          {
+            "start": "11:30",
+            "end": "12:30"
+          },
+          {
+            "start": "14:00",
+            "end": "14:30"
+          },
+          {
+            "start": "16:00",
+            "end": "16:30"
+          }
+        ],
+        "description": "平日中午清消 60 分鐘（11:30–12:30），下午場間各清消 30 分鐘；假日第一、二場間間隔約 15 分鐘（09:45–10:00）換場，其餘場間清消 30～60 分鐘，期間全面清場不開放。"
+      },
+      "capacity": {
+        "total_limit_text": "每場次 20 組親子（全市七館每場總組數最少）",
+        "online_quota_text": "每場次 15 組（開放近 10 天內場次，每日凌晨 00:00 解鎖新一日）",
+        "walk_in_quota_text": "每場次 5 組（現場名額極少，另承接逾時 15 分鐘未報到釋出名額）",
+        "group_definition": "一組可為「1大1小」、「1大2小」或「2大1小」；若為「2大2小」須拆分為兩組「1大1小」分開預約，每組每日限線上報名 1 次"
+      },
+      "closed_days": {
+        "weekdays_closed": [
+          1,
+          2
+        ],
+        "description": "每週一、週二固定休館（全區環境清潔消毒）",
+        "holiday_note": "週三至週日及國定假日原則開放並採假日 5 場次；若國定假日逢週一或週二原則仍維持休館，春節或連假異動依兒少處公告為準。"
+      },
+      "online_booking_url": "https://www.klcg.gov.tw/wSite/ct?xItem=53147&ctNode=941&mp=160",
+      "walk_in_rule": {
+        "available": true,
+        "registration_method": "開放入場前至 5 樓現場排隊報名（每場僅保留 5 組現場名額，建議優先線上預約）",
+        "late_cancel_minutes": 15,
+        "description": "不開放電話預約，請由兒少處官網預約資訊頁面導轉至暖暖館 inline 系統預約（暖暖館專屬 inline.app 直連短網址待現場／官網確認）。線上預約無故遲到 15 分鐘將取消資格並釋出給現場候補；累計 3 次未到，系統將於一個月內禁止線上預約。"
+      },
+      "rules": {
+        "height_limit_cm": 128,
+        "height_limit_note": "僅限身高 128 公分以下孩童入園（無另設大童區）。",
+        "age_limit": "以身高 128 公分以下為主",
+        "adult_accompany": "須由年滿 18 歲以上成年人陪同入場（支援 1大1小、1大2小或 2大1小）",
+        "socks_requirement": "大人與小孩入園皆必須全程穿著襪子（建議止滑襪），未著襪者無法入場。",
+        "fee": "免費入場",
+        "extra_notes": [
+          "暖暖館專屬 inline.app 直連短網址待現場／官網確認，目前已提供基隆市政府兒少處官方預約資訊集錦入口網址",
+          "假日配合暖暖區公所休息，大樓地下停車場與飲水機皆不開放，須自備飲水並放置於指定區域",
+          "特色露營帳篷玩具區須向現場人員索取號碼牌輪流使用",
+          "園內全面禁止飲食及飲用飲品"
+        ]
+      },
+      "highlights": {
+        "theme": "暖暖生態露營村與樹屋冒險",
+        "featured_play_equipment": [
+          "5 座主題露營帳篷區（須領號碼牌體驗）",
+          "樹屋球池溜滑梯與攀岩牆",
+          "波浪平衡板、平衡橋與跳床",
+          "仿真超市採買與戶外烤肉野餐攤販區",
+          "安全木粒沙坑"
+        ],
+        "target_group_note": "以露營與在地森林生態為主題，每場控管 20 組遊戲空間寬敞不擁擠，極適合 1–6 歲幼兒親子共遊。"
+      },
+      "transportation": {
+        "parking": "【平假日差異】暖暖區公所地下停車場於假日配合公所休息不開放，假日開車須自行尋找周邊路邊停車位或鄰近私人停車場，建議提早出發找位。",
+        "public_transit": "台鐵「暖暖車站」下車步行約 8 分鐘；公車可搭 501（國家新城）、502（建德國中）等路線至「成功加油站」站下車，步行約 400 公尺抵達。",
+        "nearby_landmarks": "鄰近暖暖親水公園、暖暖運動公園（含 25 公尺長溜滑梯）與暖東苗圃。"
+      },
+      "source_urls": [
+        "https://www.klcg.gov.tw/wSite/ct?xItem=53147&ctNode=941&mp=160",
+        "https://www.klcg.gov.tw/wSite/mp?mp=160"
+      ],
+      "verified_date": "2026-12-11",
+      "verification_status": "partial",
+      "photos": [
+        {
+          "src": "images/nuannuan/01.jpg",
+          "caption": "暖暖生態露營風樹屋溜滑梯與大地色球池",
+          "source_url": "https://www.abic.com.tw/place/view/id/15602"
+        },
+        {
+          "src": "images/nuannuan/02.jpg",
+          "caption": "暖暖市集木箱仿真蔬果超市採買區",
+          "source_url": "https://www.klcg.gov.tw/tw/klcg1/3168-295717.html"
+        },
+        {
+          "src": "images/nuannuan/03.jpg",
+          "caption": "戶外野餐桌與兒童露營 BBQ 烤肉扮演區",
+          "source_url": "https://www.klcg.gov.tw/tw/klcg1/3168-295717.html"
+        },
+        {
+          "src": "images/nuannuan/04.jpg",
+          "caption": "暖暖館場次表與入園須知公告布條",
+          "source_url": "https://www.klcg.gov.tw/tw/klcg1/3168-295717.html"
+        },
+        {
+          "src": "images/nuannuan/05.jpg",
+          "caption": "主題露營三角帳篷與探索遊戲區實景",
+          "source_url": "https://www.klcg.gov.tw/tw/klcg1/3168-295717.html"
+        }
+      ],
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E5%9F%BA%E9%9A%86%E5%B8%82%E6%9A%96%E6%9A%96%E5%AE%A4%E5%85%A7%E5%85%92%E7%AB%A5%E6%A8%82%E5%9C%92%20%E5%9F%BA%E9%9A%86%E5%B8%82%E6%9A%96%E6%9A%96%E5%8D%80%E6%9D%B1%E5%8B%A2%E8%A1%972%E8%99%9F5%E6%A8%93"
+    }
+  ]
+}</script>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // === SVG Icon Library (Uniform stroke 1.75, zero Emoji) ===
+      const ICONS = {
+        mapPin: '<svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>',
+        clock: '<svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>',
+        calendar: '<svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="3"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>',
+        users: '<svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="3.5"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a3.5 3.5 0 0 1 0 6.75"/></svg>',
+        sparkles: '<svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>',
+        ruler: '<svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.3 8.7 8.7 21.3c-1 1-2.5 1-3.4 0l-2.6-2.6c-1-1-1-2.5 0-3.4L15.3 2.7c1-1 2.5-1 3.4 0l2.6 2.6c1 1 1 2.5 0 3.4Z"/><path d="m7.5 10.5 2 2"/><path d="m10.5 7.5 2 2"/><path d="m13.5 4.5 2 2"/></svg>',
+        shieldCheck: '<svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>',
+        externalLink: '<svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>',
+        copy: '<svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
+        check: '<svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>',
+        chevronDown: '<svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>',
+        chevronLeft: '<svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>',
+        chevronRight: '<svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>',
+        searchEmpty: '<svg class="icon icon-xl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M8.5 11h5"/></svg>',
+        info: '<svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>'
+      };
+
+      const WEEKDAY_NAMES = ['週日', '週一', '週二', '週三', '週四', '週五', '週六'];
+
+      // === Parse Embedded JSON ===
+      let appData = null;
+      try {
+        const rawJson = document.getElementById('playgrounds-data').textContent;
+        appData = JSON.parse(rawJson);
+      } catch (err) {
+        document.getElementById('playgroundGrid').innerHTML =
+          '<div class="empty-state"><h3 class="empty-title">資料解析異常</h3><p class="empty-desc">無法讀取內嵌場館資料，請確認檔案完整性。</p></div>';
+        return;
+      }
+
+      const venues = Array.isArray(appData.venues) ? appData.venues : [];
+      const common = appData.common_notices || {};
+
+      // === Helpers ===
+      function escapeHtml(str) {
+        if (str === null || str === undefined) return '';
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function safeUrl(url) {
+        if (typeof url === 'string' && /^https:\/\//i.test(url.trim())) {
+          return url.trim();
+        }
+        return '#';
+      }
+
+      function safePhotoSrc(src) {
+        if (typeof src === 'string' && /^images\/[a-z0-9/_-]+\.(?:jpg|jpeg|png|webp)$/i.test(src.trim())) {
+          return src.trim();
+        }
+        return '';
+      }
+
+      function toMinutes(hhmm) {
+        if (typeof hhmm !== 'string' || !/^\d{2}:\d{2}$/.test(hhmm)) return null;
+        const parts = hhmm.split(':');
+        return Number(parts[0]) * 60 + Number(parts[1]);
+      }
+
+      function getNowContext() {
+        const now = new Date();
+        const day = now.getDay();
+        const mins = now.getHours() * 60 + now.getMinutes();
+        const hh = String(now.getHours()).padStart(2, '0');
+        const mm = String(now.getMinutes()).padStart(2, '0');
+        const yyyy = now.getFullYear();
+        const month = String(now.getMonth() + 1).padStart(2, '0');
+        const dd = String(now.getDate()).padStart(2, '0');
+        return {
+          now,
+          day,
+          mins,
+          hhmm: hh + ':' + mm,
+          dateLabel: yyyy + '/' + month + '/' + dd + ' ' + WEEKDAY_NAMES[day] + ' ' + hh + ':' + mm,
+          isWeekend: day === 0 || day === 6
+        };
+      }
+
+      function isVenueClosedOnDay(venue, day) {
+        const closed = venue.closed_days && Array.isArray(venue.closed_days.weekdays_closed)
+          ? venue.closed_days.weekdays_closed
+          : [1, 2];
+        return closed.indexOf(day) !== -1;
+      }
+
+      function getDaySchedule(venue, dayType) {
+        const sessions = dayType === 'weekend' ? venue.weekend_sessions : venue.weekday_sessions;
+        const gaps = venue.cleaning_gaps
+          ? (dayType === 'weekend' ? venue.cleaning_gaps.weekend : venue.cleaning_gaps.weekday)
+          : [];
+        return {
+          sessions: Array.isArray(sessions) ? sessions : [],
+          gaps: Array.isArray(gaps) ? gaps : []
+        };
+      }
+
+      // Evaluate venue status at a specific minute on a given dayType
+      function evaluateAtTime(venue, dayType, mins, periodFilter) {
+        const schedule = getDaySchedule(venue, dayType);
+        let activeSession = null;
+        let activeGap = null;
+        let nextSession = null;
+
+        for (let i = 0; i < schedule.sessions.length; i++) {
+          const s = schedule.sessions[i];
+          const st = toMinutes(s.start);
+          const ed = toMinutes(s.end);
+          if (st !== null && ed !== null) {
+            if (mins >= st && mins < ed) {
+              activeSession = s;
+            }
+            if (st > mins && !nextSession) {
+              nextSession = s;
+            }
+          }
+        }
+
+        for (let j = 0; j < schedule.gaps.length; j++) {
+          const g = schedule.gaps[j];
+          const gs = toMinutes(g.start);
+          const ge = toMinutes(g.end);
+          if (gs !== null && ge !== null && mins >= gs && mins < ge) {
+            activeGap = g;
+            break;
+          }
+        }
+
+        const sessionMatchesPeriod = !!(
+          activeSession &&
+          (periodFilter === 'all' || activeSession.period === periodFilter)
+        );
+
+        return {
+          activeSession,
+          sessionMatchesPeriod,
+          activeGap,
+          nextSession
+        };
+      }
+
+      // Determine card header status badge & session pill states
+      function computeCardPresentation(venue, nowCtx) {
+        const dayType = state.dayType;
+        const hasSpecific = Boolean(state.specificTime);
+        const targetMins = hasSpecific ? toMinutes(state.specificTime) : nowCtx.mins;
+        const todayIsClosed = isVenueClosedOnDay(venue, nowCtx.day);
+        const todayDayType = nowCtx.isWeekend ? 'weekend' : 'weekday';
+
+        if (hasSpecific && targetMins !== null) {
+          const evalRes = evaluateAtTime(venue, dayType, targetMins, state.period);
+          if (evalRes.sessionMatchesPeriod) {
+            return {
+              badgeType: 'open',
+              badgeText: state.specificTime + ' 可入場（' + evalRes.activeSession.label + '）',
+              evalTimeMins: targetMins,
+              activeSessionNo: evalRes.activeSession.session_no,
+              inCleaningGap: false
+            };
+          }
+          if (evalRes.activeGap) {
+            return {
+              badgeType: 'clean',
+              badgeText: state.specificTime + ' 清消空檔',
+              evalTimeMins: targetMins,
+              activeSessionNo: null,
+              inCleaningGap: true
+            };
+          }
+          return {
+            badgeType: 'closed',
+            badgeText: state.specificTime + ' 已過／未開放',
+            evalTimeMins: targetMins,
+            activeSessionNo: null,
+            inCleaningGap: false
+          };
+        }
+
+        // Live mode (no specificTime)
+        if (todayIsClosed) {
+          return {
+            badgeType: 'closed',
+            badgeText: '今日固定休館（週一、週二）',
+            evalTimeMins: null,
+            activeSessionNo: null,
+            inCleaningGap: false
+          };
+        }
+
+        if (dayType !== todayDayType) {
+          return {
+            badgeType: 'neutral',
+            badgeText: dayType === 'weekend' ? '假日場次預覽（週六–日）' : '平日場次預覽（週三–五）',
+            evalTimeMins: null,
+            activeSessionNo: null,
+            inCleaningGap: false
+          };
+        }
+
+        const liveEval = evaluateAtTime(venue, dayType, nowCtx.mins, 'all');
+        if (liveEval.activeSession) {
+          return {
+            badgeType: 'open',
+            badgeText: '目前可入場（' + liveEval.activeSession.label + '）',
+            evalTimeMins: nowCtx.mins,
+            activeSessionNo: liveEval.activeSession.session_no,
+            inCleaningGap: false
+          };
+        }
+        if (liveEval.activeGap) {
+          const nextHint = liveEval.nextSession ? '・下一場 ' + liveEval.nextSession.start : '';
+          return {
+            badgeType: 'clean',
+            badgeText: '清消空檔' + nextHint,
+            evalTimeMins: nowCtx.mins,
+            activeSessionNo: null,
+            inCleaningGap: true
+          };
+        }
+        return {
+          badgeType: 'closed',
+          badgeText: liveEval.nextSession ? '尚未開館（首場 ' + liveEval.nextSession.start + '）' : '今日場次已結束',
+          evalTimeMins: nowCtx.mins,
+          activeSessionNo: null,
+          inCleaningGap: false
+        };
+      }
+
+      // === Initial State ===
+      const initialCtx = getNowContext();
+      const state = {
+        district: 'all',
+        dayType: initialCtx.isWeekend ? 'weekend' : 'weekday',
+        period: 'all',
+        specificTime: ''
+      };
+
+      // Collapse notices on narrow mobile by default so filter bar & cards appear promptly, keep open on desktop
+      if (window.innerWidth < 768) {
+        const drawer = document.getElementById('noticesDrawer');
+        if (drawer) drawer.open = false;
+      }
+
+      // === Render Static/Data-driven Header & Notices ===
+      function renderHeaderAndNotices() {
+        document.getElementById('eyebrowText').textContent =
+          (appData.city || '基隆市') + ' ' + venues.length + ' 行政區 · 公辦免費室內兒童樂園';
+
+        document.getElementById('siteSubtitle').textContent =
+          '彙整全市 7 區平假日開放場次、清消空檔、線上預約名額、128 公分實務身高與著襪規定（資料查核日：' +
+          (appData.last_updated || '2026-12-11') + '）。';
+
+        const noticeCards = [
+          {
+            title: '身高門檻：實務限 128cm 以下',
+            icon: ICONS.ruler,
+            body: common.height_policy_summary || '多數家長搜尋 130 公分以下，但全市 7 館主要幼兒區實務皆限 128 公分以下；僅七堵館另設大童區（128cm 以上、6–12 歲）。',
+            alert: true
+          },
+          {
+            title: '著襪與鞋類：幼兒止滑襪／大童包鞋',
+            icon: ICONS.shieldCheck,
+            body: common.socks_policy_summary || '幼兒區大人小孩皆須著止滑襪；七堵大童區須穿包覆性運動鞋。',
+            alert: true
+          },
+          {
+            title: '預約制與 15 分鐘遲到釋出',
+            icon: ICONS.info,
+            body: common.booking_penalty_summary || '不開放一般電話預約，線上遲到 15 分鐘自動取消釋出，累計 3 次未到停權。',
+            alert: false
+          },
+          {
+            title: '收費與固定休館原則',
+            icon: ICONS.calendar,
+            body: (common.fee_policy || '全市免費入場。') + ' 全市 7 館皆每週一、週二固定休館清消，週三至週日開館。',
+            alert: false
+          }
+        ];
+
+        document.getElementById('commonNoticesGrid').innerHTML = noticeCards.map(function (item) {
+          return '<article class="notice-card ' + (item.alert ? 'notice-card--alert' : '') + '">' +
+            '<div class="notice-title">' + item.icon + '<span>' + escapeHtml(item.title) + '</span></div>' +
+            '<p class="notice-body">' + escapeHtml(item.body) + '</p>' +
+          '</article>';
+        }).join('');
+
+        // Footer
+        const uniqueSources = [];
+        venues.forEach(function (v) {
+          if (Array.isArray(v.source_urls)) {
+            v.source_urls.forEach(function (u) {
+              if (uniqueSources.indexOf(u) === -1) uniqueSources.push(u);
+            });
+          }
+        });
+        const klcgUrl = 'https://www.klcg.gov.tw/wSite/ct?xItem=53147&ctNode=941&mp=160';
+        document.getElementById('siteFooter').innerHTML =
+          '<p>資料查核日期：<strong class="tabular-nums">' + escapeHtml(appData.last_updated || '2026-12-11') +
+          '</strong> · 彙整來源：基隆市政府兒少處官方公告（<a class="inline-text-link" href="' + safeUrl(klcgUrl) +
+          '" target="_blank" rel="noopener noreferrer">全市室內兒童樂園預約資訊頁</a>）及各館 inline 官方預約系統。</p>' +
+          '<p>貼心提醒：各館若因天候、例行消毒或建物維護臨時調整開放時間，仍以各館 inline 頁面及基隆市政府最新公告為準。</p>';
+      }
+
+      // === Render District Buttons ===
+      function renderDistrictFilters() {
+        const container = document.getElementById('districtFilterGroup');
+        const options = [{ value: 'all', label: '全部' }].concat(
+          venues.map(function (v) {
+            return { value: v.district, label: v.district };
+          })
+        );
+
+        container.innerHTML = options.map(function (opt) {
+          const active = state.district === opt.value;
+          return '<button type="button" class="filter-pill ' + (active ? 'is-active' : '') + '" ' +
+            'data-district="' + escapeHtml(opt.value) + '" aria-pressed="' + (active ? 'true' : 'false') + '">' +
+            escapeHtml(opt.label) +
+          '</button>';
+        }).join('');
+      }
+
+      // === Render Live Clock & Summary Strip ===
+      function updateClockAndSummary() {
+        const ctx = getNowContext();
+        document.getElementById('liveClockText').textContent = ctx.dateLabel;
+
+        const closedCount = venues.filter(function (v) {
+          return isVenueClosedOnDay(v, ctx.day);
+        }).length;
+
+        const todayDayType = ctx.isWeekend ? 'weekend' : 'weekday';
+        let openNowCount = 0;
+        let cleaningNowCount = 0;
+
+        if (closedCount < venues.length) {
+          venues.forEach(function (v) {
+            if (isVenueClosedOnDay(v, ctx.day)) return;
+            const res = evaluateAtTime(v, todayDayType, ctx.mins, 'all');
+            if (res.activeSession) openNowCount++;
+            else if (res.activeGap) cleaningNowCount++;
+          });
+        }
+
+        const pills = [];
+        pills.push('<span class="summary-pill">' + ICONS.mapPin + '<span class="tabular-nums">全市 ' + venues.length + ' 區 · 全部免費入場</span></span>');
+
+        if (closedCount === venues.length) {
+          pills.push('<span class="summary-pill summary-pill--closed">' + ICONS.calendar + '<span>今日 ' + WEEKDAY_NAMES[ctx.day] + '（全市固定休館日，可切換平假日預覽）</span></span>');
+        } else {
+          const dayLabel = ctx.isWeekend ? '假日 5 場次（08:30 起）' : '平日 4 場次（七堵 5 場至 20:30）';
+          pills.push('<span class="summary-pill">' + ICONS.calendar + '<span>今日 ' + WEEKDAY_NAMES[ctx.day] + ' · ' + dayLabel + '</span></span>');
+
+          if (openNowCount > 0) {
+            pills.push('<span class="summary-pill summary-pill--open">' + ICONS.clock + '<span class="tabular-nums">此刻可入場 ' + openNowCount + ' / ' + venues.length + ' 館</span></span>');
+          } else if (cleaningNowCount > 0) {
+            pills.push('<span class="summary-pill summary-pill--clean">' + ICONS.sparkles + '<span class="tabular-nums">此刻清消空檔中（' + cleaningNowCount + ' 館清場消毒）</span></span>');
+          } else {
+            pills.push('<span class="summary-pill summary-pill--closed">' + ICONS.clock + '<span>此刻為非開放時段</span></span>');
+          }
+        }
+
+        pills.push('<span class="summary-pill summary-pill--warn">' + ICONS.ruler + '<span>幼兒區實務限 128cm 以下 · 僅七堵設大童區</span></span>');
+
+        document.getElementById('summaryStrip').innerHTML = pills.join('');
+      }
+
+      // === Format Helper Functions ===
+      function formatNotesWithLinks(text) {
+        const urlRegex = /(https:\/\/[^\s]+)/g;
+        const parts = String(text).split(urlRegex);
+        return parts.map(function (part) {
+          if (/^https:\/\//i.test(part)) {
+            return '<a class="inline-text-link" href="' + safeUrl(part) +
+              '" target="_blank" rel="noopener noreferrer">' + escapeHtml(part) + '</a>';
+          }
+          return escapeHtml(part);
+        }).join('');
+      }
+
+      function renderSessionGroup(venue, dayType, isPrimary, evalTimeMins, activeSessionNo) {
+        const isWeekend = dayType === 'weekend';
+        const sessions = isWeekend ? venue.weekend_sessions : venue.weekday_sessions;
+        const title = isWeekend ? '假日場次（週六–日及國定假日）' : '平日場次（週三–五）';
+        const countBadge = sessions.length + ' 場';
+        const notes = [];
+
+        const pillsHtml = sessions.map(function (s) {
+          let stateClass = '';
+          let stateTag = '';
+
+          if (isPrimary && evalTimeMins !== null) {
+            const st = toMinutes(s.start);
+            const ed = toMinutes(s.end);
+            if (activeSessionNo === s.session_no) {
+              stateClass = 'session-pill--active';
+              stateTag = '<span class="pill-state">可入場</span>';
+            } else if (ed !== null && evalTimeMins >= ed) {
+              stateClass = 'session-pill--passed';
+              stateTag = '<span class="pill-state">已過</span>';
+            } else if (st !== null && evalTimeMins < st) {
+              stateClass = 'session-pill--upcoming';
+              stateTag = '<span class="pill-state">未開放</span>';
+            }
+          }
+
+          if (s.period === 'evening') {
+            stateClass += ' session-pill--night';
+          }
+
+          if (s.note) {
+            notes.push(s.label + '（' + s.start + '–' + s.end + '）：' + s.note);
+          }
+
+          return '<span class="session-pill tabular-nums ' + stateClass + '">' +
+            '<span class="pill-tag">' + escapeHtml(s.label) + '</span>' +
+            '<span>' + escapeHtml(s.start) + '–' + escapeHtml(s.end) + '</span>' +
+            stateTag +
+          '</span>';
+        }).join('');
+
+        const notesHtml = isPrimary && notes.length > 0
+          ? '<ul class="session-notes-list">' + notes.map(function (n) {
+              return '<li class="session-note-item">' + ICONS.info + '<span>' + escapeHtml(n) + '</span></li>';
+            }).join('') + '</ul>'
+          : '';
+
+        return '<div class="session-group ' + (isPrimary ? '' : 'session-group--muted') + '">' +
+          '<div class="session-group-label">' +
+            '<span class="session-group-label-main">' + (isPrimary ? ICONS.clock : '') + '<span>' + title + '</span></span>' +
+            '<span class="session-group-badge tabular-nums">' + countBadge + '</span>' +
+          '</div>' +
+          '<div class="session-pills">' + pillsHtml + '</div>' +
+          notesHtml +
+        '</div>';
+      }
+
+      // === Filtering Logic ===
+      function getFilteredVenues(nowCtx) {
+        const specificMins = state.specificTime ? toMinutes(state.specificTime) : null;
+
+        return venues.filter(function (v) {
+          if (state.district !== 'all' && v.district !== state.district) {
+            return false;
+          }
+
+          const sessions = state.dayType === 'weekend' ? v.weekend_sessions : v.weekday_sessions;
+
+          if (state.period !== 'all') {
+            const hasPeriod = sessions.some(function (s) {
+              return s.period === state.period;
+            });
+            if (!hasPeriod) return false;
+          }
+
+          if (specificMins !== null) {
+            const evalRes = evaluateAtTime(v, state.dayType, specificMins, state.period);
+            if (!evalRes.sessionMatchesPeriod) {
+              return false;
+            }
+          }
+
+          return true;
+        });
+      }
+
+      // === Build LINE Copy Text (Zero Emoji) ===
+      function buildLineCopyText(venue, cardPres) {
+        const fmtSessions = function (arr) {
+          return arr.map(function (s) {
+            return s.label + ' ' + s.start + '-' + s.end + (s.period === 'evening' ? '（放電夜）' : '');
+          }).join(' ／ ');
+        };
+
+        const lines = [
+          '【基隆親子資訊】' + venue.name + '（' + venue.district + '）',
+          '• 場館狀態：' + cardPres.badgeText,
+          '• 平日場次（週三–五）：' + fmtSessions(venue.weekday_sessions || []),
+          '• 假日場次（週六–日）：' + fmtSessions(venue.weekend_sessions || []),
+          '• 清消空檔：' + (venue.cleaning_gaps ? venue.cleaning_gaps.description : ''),
+          '• 固定休館：' + (venue.closed_days ? venue.closed_days.description : '每週一、週二固定休館'),
+          '• 每場名額：' + (venue.capacity ? venue.capacity.total_limit_text + '（線上：' + venue.capacity.online_quota_text + '／現場：' + venue.capacity.walk_in_quota_text + '）' : ''),
+          '• 入場規定：' + (venue.rules ? venue.rules.height_limit_note + ' ' + venue.rules.socks_requirement : ''),
+          '• 現場候補：' + (venue.walk_in_rule ? venue.walk_in_rule.registration_method + '（不開放電話預約，遲到 15 分鐘取消釋出）' : ''),
+          '• 地址：' + venue.address,
+          '• 諮詢電話：' + venue.phone
+        ];
+
+        if (venue.verification_status === 'partial') {
+          lines.push('▸ 官方預約資訊頁（專屬短網址待現場確認）：' + venue.online_booking_url);
+        } else {
+          lines.push('▸ 官方線上預約：' + venue.online_booking_url);
+        }
+
+        if (venue.id === 'qidu') {
+          lines.push('▸ 七堵大童區（6–12歲）線上預約：https://inline.app/booking/-OiRYLpA7YC1eCDA5DKr:inline-live-4');
+        }
+
+        if (venue.google_maps_url) {
+          lines.push('▸ Google 地圖：' + venue.google_maps_url);
+        }
+
+        return lines.join('\n');
+      }
+
+      // === Photo Carousel Helpers ===
+      const carouselIndices = {};
+      let suppressSlideClickUntil = 0;
+
+      function renderCarousel(venue) {
+        const photos = Array.isArray(venue.photos) ? venue.photos : [];
+        if (photos.length === 0) return '';
+        const total = photos.length;
+        const currentIdx = Math.max(0, Math.min(carouselIndices[venue.id] || 0, total - 1));
+        carouselIndices[venue.id] = currentIdx;
+        const activePhoto = photos[currentIdx];
+
+        const slidesHtml = photos.map(function (p, idx) {
+          const src = safePhotoSrc(p.src);
+          return '<div class="carousel-slide" data-venue-id="' + escapeHtml(venue.id) + '" data-slide-index="' + idx + '">' +
+            '<img class="carousel-img" src="' + escapeHtml(src) + '" alt="' + escapeHtml(venue.name + '：' + (p.caption || '')) + '" decoding="sync" draggable="false">' +
+          '</div>';
+        }).join('');
+
+        const dotsHtml = photos.map(function (_, idx) {
+          const active = idx === currentIdx;
+          return '<button type="button" class="carousel-dot' + (active ? ' is-active' : '') + '" ' +
+            'data-venue-id="' + escapeHtml(venue.id) + '" data-dot-index="' + idx + '" ' +
+            'aria-label="切換至第 ' + (idx + 1) + ' 張照片" aria-pressed="' + (active ? 'true' : 'false') + '">' +
+            '<span class="carousel-dot-pill"></span>' +
+          '</button>';
+        }).join('');
+
+        return '<div class="card-carousel" data-carousel-id="' + escapeHtml(venue.id) + '">' +
+          '<div class="carousel-viewport">' +
+            '<div class="carousel-track" style="transform: translateX(-' + (currentIdx * 100) + '%);">' +
+              slidesHtml +
+            '</div>' +
+            '<span class="carousel-counter tabular-nums">' + (currentIdx + 1) + ' / ' + total + '</span>' +
+            '<button type="button" class="carousel-nav-btn carousel-prev" data-venue-id="' + escapeHtml(venue.id) + '" aria-label="上一張照片">' +
+              ICONS.chevronLeft +
+            '</button>' +
+            '<button type="button" class="carousel-nav-btn carousel-next" data-venue-id="' + escapeHtml(venue.id) + '" aria-label="下一張照片">' +
+              ICONS.chevronRight +
+            '</button>' +
+          '</div>' +
+          '<div class="carousel-meta">' +
+            '<div class="carousel-dots">' + dotsHtml + '</div>' +
+            '<p class="carousel-caption">' + escapeHtml(activePhoto ? activePhoto.caption : '') + '</p>' +
+          '</div>' +
+        '</div>';
+      }
+
+      function setCarouselIndex(venueId, nextIndex) {
+        const venue = venues.find(function (v) { return v.id === venueId; });
+        if (!venue || !Array.isArray(venue.photos) || venue.photos.length === 0) return;
+        const total = venue.photos.length;
+        const wrapped = ((nextIndex % total) + total) % total;
+        carouselIndices[venueId] = wrapped;
+
+        const container = document.querySelector('.card-carousel[data-carousel-id="' + venueId + '"]');
+        if (!container) return;
+
+        const track = container.querySelector('.carousel-track');
+        if (track) {
+          track.style.transform = 'translateX(-' + (wrapped * 100) + '%)';
+        }
+        const counter = container.querySelector('.carousel-counter');
+        if (counter) {
+          counter.textContent = (wrapped + 1) + ' / ' + total;
+        }
+        const caption = container.querySelector('.carousel-caption');
+        if (caption) {
+          caption.textContent = venue.photos[wrapped].caption || '';
+        }
+        container.querySelectorAll('.carousel-dot').forEach(function (dot, idx) {
+          const isAct = idx === wrapped;
+          dot.classList.toggle('is-active', isAct);
+          dot.setAttribute('aria-pressed', isAct ? 'true' : 'false');
+        });
+      }
+
+      // === Empty State Builder ===
+      function renderEmptyState() {
+        const specificMins = state.specificTime ? toMinutes(state.specificTime) : null;
+        let pillHtml = '<span class="empty-status-pill status-badge--closed">查無符合條件之場次</span>';
+        let title = '目前條件下沒有可入場的樂園';
+        let desc = '請嘗試放寬行政區、切換平假日，或清除指定時間後再試。';
+        let jumpNextBtn = '';
+
+        if (state.period === 'evening' && state.dayType === 'weekend') {
+          pillHtml = '<span class="empty-status-pill status-badge--closed">假日無夜間場次</span>';
+          title = '假日（週六–日）目前無夜間開放場次';
+          desc = '基隆市 7 館僅「七堵室內兒童樂園」於平日（週三–五）19:00–20:30 加開「樂園放電夜」，假日各館皆於 18:00 閉館。';
+          jumpNextBtn = '<button type="button" class="btn btn-secondary js-switch-weekday-evening">查看七堵平日夜間放電夜</button>';
+        } else if (state.period === 'evening' && state.district !== 'all' && state.district !== '七堵區') {
+          pillHtml = '<span class="empty-status-pill status-badge--closed">' + escapeHtml(state.district) + '無夜間場次</span>';
+          title = state.district + '目前未開放夜間放電場次';
+          desc = '全市目前僅七堵館（週三–五 19:00–20:30）設有平日夜間場次，其餘 6 館最後一場皆至 18:00 結束。';
+        } else if (specificMins !== null) {
+          // Check if the specified time falls in a cleaning gap of any candidate venue
+          const candidateVenues = state.district === 'all'
+            ? venues
+            : venues.filter(function (v) { return v.district === state.district; });
+
+          let matchedGap = null;
+          let earliestNext = null;
+
+          candidateVenues.forEach(function (v) {
+            const res = evaluateAtTime(v, state.dayType, specificMins, 'all');
+            if (res.activeGap && !matchedGap) {
+              matchedGap = res.activeGap;
+            }
+            if (res.nextSession) {
+              const nsMins = toMinutes(res.nextSession.start);
+              if (nsMins !== null && (!earliestNext || nsMins < toMinutes(earliestNext.start))) {
+                earliestNext = res.nextSession;
+              }
+            }
+          });
+
+          if (matchedGap && state.period === 'all') {
+            pillHtml = '<span class="empty-status-pill status-badge--clean">清消空檔（' +
+              escapeHtml(matchedGap.start) + '–' + escapeHtml(matchedGap.end) + '）</span>';
+            title = '所選時間 ' + escapeHtml(state.specificTime) + ' 正值各館清消空檔';
+            desc = '場次之間須進行全面清場與環境消毒（' + escapeHtml(matchedGap.start) + '–' + escapeHtml(matchedGap.end) +
+              '），此期間不開放入場，建議提前或延後至下一場次前往。';
+            if (earliestNext) {
+              jumpNextBtn = '<button type="button" class="btn btn-secondary js-jump-time" data-time="' +
+                escapeHtml(earliestNext.start) + '">切換至下一場 ' + escapeHtml(earliestNext.start) + '</button>';
+            }
+          } else {
+            pillHtml = '<span class="empty-status-pill status-badge--closed">已過／未開放時段</span>';
+            title = '指定時間 ' + escapeHtml(state.specificTime) + ' 查無可入場場次';
+            desc = '各館平日開館為 10:00–18:00（七堵夜間場至 20:30）、假日開館為 08:30–18:00，且週一、週二固定休館。';
+          }
+        }
+
+        return '<div class="empty-state" role="status">' +
+          '<div class="empty-icon-wrap">' + ICONS.searchEmpty + '</div>' +
+          pillHtml +
+          '<h3 class="empty-title">' + escapeHtml(title) + '</h3>' +
+          '<p class="empty-desc">' + escapeHtml(desc) + '</p>' +
+          '<div class="empty-actions">' +
+            jumpNextBtn +
+            '<button type="button" class="btn btn-primary js-reset-filters">重設所有篩選條件</button>' +
+          '</div>' +
+        '</div>';
+      }
+
+      // === Main Render Cards ===
+      function renderCards() {
+        const nowCtx = getNowContext();
+        const filtered = getFilteredVenues(nowCtx);
+        const grid = document.getElementById('playgroundGrid');
+
+        // Update Filter Status Bar
+        const hasActiveFilter = state.district !== 'all' || state.period !== 'all' || Boolean(state.specificTime);
+        const dayText = state.dayType === 'weekend' ? '假日（週六–日）' : '平日（週三–五）';
+        const timeText = state.specificTime ? ' · 指定時間 ' + state.specificTime : '';
+        document.getElementById('filterStatusBar').innerHTML =
+          '<span class="tabular-nums">顯示 <strong>' + filtered.length + ' / ' + venues.length + '</strong> 館 · 檢視：' + dayText + escapeHtml(timeText) + '</span>' +
+          (hasActiveFilter ? '<button type="button" class="filter-reset-inline js-reset-filters">重設所有篩選</button>' : '');
+
+        if (filtered.length === 0) {
+          grid.innerHTML = renderEmptyState();
+          return;
+        }
+
+        grid.innerHTML = filtered.map(function (v) {
+          const pres = computeCardPresentation(v, nowCtx);
+          const primaryDayType = state.dayType;
+          const secondaryDayType = primaryDayType === 'weekday' ? 'weekend' : 'weekday';
+          const gaps = v.cleaning_gaps
+            ? (primaryDayType === 'weekend' ? v.cleaning_gaps.weekend : v.cleaning_gaps.weekday)
+            : [];
+          const gapsText = gaps.map(function (g) {
+            return g.start + '–' + g.end;
+          }).join('、');
+
+          const specialBadges = [];
+          if (v.id === 'qidu') {
+            specialBadges.push('<span class="special-tag">雙區分流＋平日放電夜</span>');
+          }
+          if (v.verification_status === 'partial') {
+            specialBadges.push('<span class="partial-tag">專屬預約短網址待確認</span>');
+          }
+
+          const extraNotesHtml = v.rules && Array.isArray(v.rules.extra_notes) && v.rules.extra_notes.length > 0
+            ? '<li class="rule-item">' + ICONS.info + '<div><strong>館別提醒：</strong>' +
+                '<ul class="extra-notes-sublist">' +
+                v.rules.extra_notes.map(function (note) {
+                  return '<li>' + formatNotesWithLinks(note) + '</li>';
+                }).join('') +
+                '</ul></div></li>'
+            : '';
+
+          const equipmentList = v.highlights && Array.isArray(v.highlights.featured_play_equipment)
+            ? v.highlights.featured_play_equipment.join('、')
+            : '';
+
+          const bookingBtnLabel = v.verification_status === 'partial'
+            ? '市府預約資訊頁'
+            : (v.id === 'qidu' ? '小童區線上預約' : '官方線上預約');
+
+          const qiduBigKidsBtn = v.id === 'qidu'
+            ? '<a class="btn btn-sub-link" href="https://inline.app/booking/-OiRYLpA7YC1eCDA5DKr:inline-live-4" target="_blank" rel="noopener noreferrer">' +
+                ICONS.externalLink + '<span>七堵大童區（6–12 歲）線上預約</span></a>'
+            : '';
+
+          const partialNoteHtml = v.verification_status === 'partial'
+            ? '<p class="partial-action-note">暖暖館專屬 inline 短網址尚待現場或官網補登，此按鈕暫先導向基隆市政府兒少處官方預約資訊集錦頁。</p>'
+            : '';
+
+          const mapsBtnHtml = v.google_maps_url
+            ? '<a class="btn btn-maps" href="' + safeUrl(v.google_maps_url) + '" target="_blank" rel="noopener noreferrer">' +
+                ICONS.mapPin + '<span>Google 地圖</span>' +
+              '</a>'
+            : '';
+
+          return '<article class="playground-card" data-id="' + escapeHtml(v.id) + '" data-district="' + escapeHtml(v.district) + '">' +
+            '<!-- 0. Photo Carousel -->' +
+            renderCarousel(v) +
+
+            '<!-- 1. Header -->' +
+            '<header class="card-header">' +
+              '<div class="card-badges">' +
+                '<div class="badge-cluster">' +
+                  '<span class="district-tag">' + ICONS.mapPin + '<span>' + escapeHtml(v.district) + '</span></span>' +
+                  specialBadges.join('') +
+                '</div>' +
+                '<span class="status-badge status-badge--' + pres.badgeType + '">' +
+                  '<span class="status-dot" aria-hidden="true"></span>' +
+                  '<span>' + escapeHtml(pres.badgeText) + '</span>' +
+                '</span>' +
+              '</div>' +
+              '<h2 class="card-title">' + escapeHtml(v.name) + '</h2>' +
+              '<p class="card-subtitle-note">' +
+                escapeHtml(v.highlights ? v.highlights.theme : '') + ' · ' +
+                (v.id === 'qidu' ? '小童區限 128cm 以下／大童區 6–12 歲' : '主要限 ' + escapeHtml(v.rules ? v.rules.height_limit_cm : 128) + ' 公分以下') +
+                ' · ' + escapeHtml(v.rules ? v.rules.fee : '免費入場') +
+              '</p>' +
+            '</header>' +
+
+            '<!-- 1.5 Direct Address -->' +
+            '<div class="card-address-box">' +
+              ICONS.mapPin +
+              '<div><span class="card-address-label">地址：</span><span>' + escapeHtml(v.address) + '</span></div>' +
+            '</div>' +
+
+            '<!-- 2. Sessions -->' +
+            '<section class="session-section" aria-label="開放場次">' +
+              renderSessionGroup(v, primaryDayType, true, pres.evalTimeMins, pres.activeSessionNo) +
+              renderSessionGroup(v, secondaryDayType, false, null, null) +
+            '</section>' +
+
+            '<!-- 3. Bento Dual Metrics -->' +
+            '<section class="bento-metrics" aria-label="清消空檔與每場名額">' +
+              '<div class="bento-cell bento-cell--clean">' +
+                '<div class="bento-label">' + ICONS.sparkles + '<span>清消空檔（' + (primaryDayType === 'weekend' ? '假日' : '平日') + '）</span></div>' +
+                '<div class="bento-value tabular-nums">' + escapeHtml(gapsText || '依場間公告') + '</div>' +
+                '<p class="bento-hint">' + escapeHtml(v.cleaning_gaps ? v.cleaning_gaps.description : '') + '</p>' +
+              '</div>' +
+              '<div class="bento-cell">' +
+                '<div class="bento-label">' + ICONS.users + '<span>每場名額上限</span></div>' +
+                '<div class="bento-value tabular-nums">' + escapeHtml(v.capacity ? v.capacity.total_limit_text : '') + '</div>' +
+                '<p class="bento-hint tabular-nums">線上：' + escapeHtml(v.capacity ? v.capacity.online_quota_text : '') +
+                  '<br>現場：' + escapeHtml(v.capacity ? v.capacity.walk_in_quota_text : '') +
+                  '<br>組別：' + escapeHtml(v.capacity ? v.capacity.group_definition : '') + '</p>' +
+              '</div>' +
+            '</section>' +
+
+            '<!-- 4. Closed Days & Rules -->' +
+            '<section class="rules-section" aria-label="休館日與入場規定">' +
+              '<ul class="rules-list">' +
+                '<li class="rule-item">' + ICONS.calendar + '<div><strong>固定休館：</strong>' +
+                  escapeHtml(v.closed_days ? v.closed_days.description : '') + ' ' +
+                  escapeHtml(v.closed_days ? v.closed_days.holiday_note : '') + '</div></li>' +
+                '<li class="rule-item">' + ICONS.ruler + '<div><strong>身高／年齡：</strong>' +
+                  escapeHtml(v.rules ? v.rules.height_limit_note : '') + '（' +
+                  escapeHtml(v.rules ? v.rules.age_limit : '') + '）</div></li>' +
+                '<li class="rule-item">' + ICONS.shieldCheck + '<div><strong>著襪與陪同：</strong>' +
+                  escapeHtml(v.rules ? v.rules.socks_requirement : '') + ' ' +
+                  escapeHtml(v.rules ? v.rules.adult_accompany : '') + '</div></li>' +
+                '<li class="rule-item">' + ICONS.info + '<div><strong>現場候補：</strong>' +
+                  escapeHtml(v.walk_in_rule ? v.walk_in_rule.registration_method : '') + '。' +
+                  escapeHtml(v.walk_in_rule ? v.walk_in_rule.description : '') + '</div></li>' +
+                extraNotesHtml +
+              '</ul>' +
+            '</section>' +
+
+            '<!-- 5. Expandable Details -->' +
+            '<details class="card-details">' +
+              '<summary class="details-summary">' +
+                '<span>地址、電話、主打遊具與交通停車</span>' +
+                ICONS.chevronDown +
+              '</summary>' +
+              '<div class="details-body">' +
+                '<div class="detail-row"><span class="detail-key">地址</span><span class="detail-val">' + escapeHtml(v.address) + '</span></div>' +
+                '<div class="detail-row"><span class="detail-key">諮詢電話</span><span class="detail-val tabular-nums">' + escapeHtml(v.phone) + '</span></div>' +
+                '<div class="detail-row"><span class="detail-key">主打遊具</span><span class="detail-val">' + escapeHtml(equipmentList) + '</span></div>' +
+                '<div class="detail-row"><span class="detail-key">適合對象</span><span class="detail-val">' + escapeHtml(v.highlights ? v.highlights.target_group_note : '') + '</span></div>' +
+                '<div class="detail-row"><span class="detail-key">停車資訊</span><span class="detail-val">' + escapeHtml(v.transportation ? v.transportation.parking : '') + '</span></div>' +
+                '<div class="detail-row"><span class="detail-key">大眾運輸</span><span class="detail-val">' + escapeHtml(v.transportation ? v.transportation.public_transit : '') + '</span></div>' +
+                '<div class="detail-row"><span class="detail-key">順遊地標</span><span class="detail-val">' + escapeHtml(v.transportation ? v.transportation.nearby_landmarks : '') + '</span></div>' +
+                '<div class="detail-row"><span class="detail-key">查核狀態</span><span class="detail-val tabular-nums">' +
+                  (v.verification_status === 'partial' ? '部分待確認（連結導向市府預約集錦頁）' : '已核實') +
+                  ' · 查核日 ' + escapeHtml(v.verified_date || '') + '</span></div>' +
+              '</div>' +
+            '</details>' +
+
+            '<!-- 6. Actions -->' +
+            '<footer class="card-actions-wrap">' +
+              '<div class="card-actions">' +
+                '<a class="btn btn-primary btn-booking-main" href="' + safeUrl(v.online_booking_url) + '" target="_blank" rel="noopener noreferrer">' +
+                  ICONS.externalLink + '<span>' + bookingBtnLabel + '</span>' +
+                '</a>' +
+                mapsBtnHtml +
+                '<button type="button" class="btn btn-secondary js-copy-line" data-id="' + escapeHtml(v.id) + '">' +
+                  ICONS.copy + '<span>複製 LINE 資訊</span>' +
+                '</button>' +
+              '</div>' +
+              qiduBigKidsBtn +
+              partialNoteHtml +
+            '</footer>' +
+          '</article>';
+        }).join('');
+      }
+
+      // === Clipboard & Toast ===
+      let toastTimer = null;
+      function showToast(message) {
+        const toast = document.getElementById('toast');
+        document.getElementById('toastMessage').textContent = message;
+        toast.hidden = false;
+        // Force reflow for transition
+        void toast.offsetWidth;
+        toast.classList.add('is-visible');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toast.classList.remove('is-visible');
+          setTimeout(function () {
+            if (!toast.classList.contains('is-visible')) {
+              toast.hidden = true;
+            }
+          }, 220);
+        }, 2600);
+      }
+
+      function fallbackCopyText(text) {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.top = '-9999px';
+        textarea.style.left = '-9999px';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.focus();
+        textarea.select();
+        textarea.setSelectionRange(0, text.length);
+        let ok = false;
+        try {
+          ok = document.execCommand('copy');
+        } catch (e) {
+          ok = false;
+        }
+        document.body.removeChild(textarea);
+        return ok;
+      }
+
+      function copyText(text) {
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function' && window.isSecureContext) {
+          return navigator.clipboard.writeText(text).then(function () {
+            return true;
+          }).catch(function () {
+            return fallbackCopyText(text);
+          });
+        }
+        return Promise.resolve(fallbackCopyText(text));
+      }
+
+      // === Control Sync & Reset ===
+      function syncFilterButtonsUI() {
+        document.querySelectorAll('#districtFilterGroup .filter-pill').forEach(function (btn) {
+          const active = btn.getAttribute('data-district') === state.district;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+
+        document.querySelectorAll('#dayTypeGroup .segmented-btn').forEach(function (btn) {
+          const active = btn.getAttribute('data-day') === state.dayType;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+
+        document.querySelectorAll('.time-filter-group [data-period]').forEach(function (btn) {
+          const active = btn.getAttribute('data-period') === state.period;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+
+        const timeInput = document.getElementById('specificTimeInput');
+        if (timeInput.value !== state.specificTime) {
+          timeInput.value = state.specificTime;
+        }
+        document.getElementById('clearTimeBtn').hidden = !state.specificTime;
+      }
+
+      function resetAllFilters() {
+        const ctx = getNowContext();
+        state.district = 'all';
+        state.dayType = ctx.isWeekend ? 'weekend' : 'weekday';
+        state.period = 'all';
+        state.specificTime = '';
+        syncFilterButtonsUI();
+        renderCards();
+      }
+
+      // === Event Bindings ===
+      document.getElementById('districtFilterGroup').addEventListener('click', function (e) {
+        const btn = e.target.closest('[data-district]');
+        if (!btn) return;
+        state.district = btn.getAttribute('data-district');
+        syncFilterButtonsUI();
+        renderCards();
+      });
+
+      document.getElementById('dayTypeGroup').addEventListener('click', function (e) {
+        const btn = e.target.closest('[data-day]');
+        if (!btn) return;
+        state.dayType = btn.getAttribute('data-day');
+        syncFilterButtonsUI();
+        renderCards();
+      });
+
+      document.querySelector('.time-filter-group').addEventListener('click', function (e) {
+        const btn = e.target.closest('[data-period]');
+        if (!btn) return;
+        state.period = btn.getAttribute('data-period');
+        syncFilterButtonsUI();
+        renderCards();
+      });
+
+      const specificTimeInput = document.getElementById('specificTimeInput');
+      function handleTimeChange() {
+        state.specificTime = specificTimeInput.value || '';
+        syncFilterButtonsUI();
+        renderCards();
+      }
+      specificTimeInput.addEventListener('input', handleTimeChange);
+      specificTimeInput.addEventListener('change', handleTimeChange);
+
+      document.getElementById('clearTimeBtn').addEventListener('click', function () {
+        state.specificTime = '';
+        syncFilterButtonsUI();
+        renderCards();
+      });
+
+      document.getElementById('printBtn').addEventListener('click', function () {
+        window.print();
+      });
+
+      // Delegated clicks for filter reset, jump time, carousel controls, and copy LINE info
+      document.addEventListener('click', function (e) {
+        const prevBtn = e.target.closest('.carousel-prev');
+        if (prevBtn) {
+          const vid = prevBtn.getAttribute('data-venue-id');
+          setCarouselIndex(vid, (carouselIndices[vid] || 0) - 1);
+          return;
+        }
+
+        const nextBtn = e.target.closest('.carousel-next');
+        if (nextBtn) {
+          const vid = nextBtn.getAttribute('data-venue-id');
+          setCarouselIndex(vid, (carouselIndices[vid] || 0) + 1);
+          return;
+        }
+
+        const dotBtn = e.target.closest('.carousel-dot');
+        if (dotBtn) {
+          const vid = dotBtn.getAttribute('data-venue-id');
+          const idx = Number(dotBtn.getAttribute('data-dot-index'));
+          if (!Number.isNaN(idx)) {
+            setCarouselIndex(vid, idx);
+          }
+          return;
+        }
+
+        const slideEl = e.target.closest('.carousel-slide');
+        if (slideEl) {
+          if (Date.now() < suppressSlideClickUntil) return;
+          const vid = slideEl.getAttribute('data-venue-id');
+          setCarouselIndex(vid, (carouselIndices[vid] || 0) + 1);
+          return;
+        }
+
+        const resetBtn = e.target.closest('.js-reset-filters');
+        if (resetBtn) {
+          resetAllFilters();
+          return;
+        }
+
+        const jumpTimeBtn = e.target.closest('.js-jump-time');
+        if (jumpTimeBtn) {
+          state.specificTime = jumpTimeBtn.getAttribute('data-time') || '';
+          syncFilterButtonsUI();
+          renderCards();
+          return;
+        }
+
+        const switchWeekdayEvening = e.target.closest('.js-switch-weekday-evening');
+        if (switchWeekdayEvening) {
+          state.district = 'all';
+          state.dayType = 'weekday';
+          state.period = 'evening';
+          state.specificTime = '';
+          syncFilterButtonsUI();
+          renderCards();
+          return;
+        }
+
+        const copyBtn = e.target.closest('.js-copy-line');
+        if (copyBtn) {
+          const venueId = copyBtn.getAttribute('data-id');
+          const venue = venues.find(function (item) { return item.id === venueId; });
+          if (!venue) return;
+          const pres = computeCardPresentation(venue, getNowContext());
+          const text = buildLineCopyText(venue, pres);
+          copyText(text).then(function (ok) {
+            if (ok) {
+              copyBtn.classList.add('is-copied');
+              copyBtn.innerHTML = ICONS.check + '<span>已複製</span>';
+              showToast('已複製「' + venue.name + '」資訊，可直接貼上 LINE');
+              setTimeout(function () {
+                copyBtn.classList.remove('is-copied');
+                copyBtn.innerHTML = ICONS.copy + '<span>複製 LINE 資訊</span>';
+              }, 2000);
+            } else {
+              showToast('複製失敗，請手動選取複製');
+            }
+          });
+        }
+      });
+
+      // Touch swipe support for photo carousels
+      let touchStartX = 0;
+      let touchStartY = 0;
+      let touchCarouselId = null;
+
+      const gridEl = document.getElementById('playgroundGrid');
+      gridEl.addEventListener('touchstart', function (e) {
+        const viewport = e.target.closest('.carousel-viewport');
+        if (!viewport || !e.touches || e.touches.length !== 1) {
+          touchCarouselId = null;
+          return;
+        }
+        const carousel = viewport.closest('.card-carousel');
+        touchCarouselId = carousel ? carousel.getAttribute('data-carousel-id') : null;
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+      }, { passive: true });
+
+      gridEl.addEventListener('touchend', function (e) {
+        if (!touchCarouselId || !e.changedTouches || e.changedTouches.length !== 1) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        const dy = e.changedTouches[0].clientY - touchStartY;
+        const vid = touchCarouselId;
+        touchCarouselId = null;
+        if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy)) {
+          suppressSlideClickUntil = Date.now() + 300;
+          const current = carouselIndices[vid] || 0;
+          setCarouselIndex(vid, dx < 0 ? current + 1 : current - 1);
+        }
+      }, { passive: true });
+
+      // Print lifecycle: auto-expand details and notices
+      window.addEventListener('beforeprint', function () {
+        document.querySelectorAll('.card-details, .notices-drawer').forEach(function (d) {
+          d.dataset.wasOpen = d.open ? '1' : '0';
+          d.open = true;
+        });
+      });
+
+      window.addEventListener('afterprint', function () {
+        document.querySelectorAll('.card-details, .notices-drawer').forEach(function (d) {
+          if (d.dataset.wasOpen === '0') d.open = false;
+        });
+      });
+
+      // === Boot ===
+      renderHeaderAndNotices();
+      renderDistrictFilters();
+      syncFilterButtonsUI();
+      updateClockAndSummary();
+      renderCards();
+
+      setInterval(function () {
+        updateClockAndSummary();
+        if (!state.specificTime) {
+          renderCards();
+        }
+      }, 30000);
+    })();
+  </script>
+</body>
+</html>
